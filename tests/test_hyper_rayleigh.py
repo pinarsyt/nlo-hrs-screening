@@ -18,6 +18,7 @@ from nlo_screening.gaussian import (
 from nlo_screening.hyper_rayleigh import (
     closed_form_averages,
     gaussian_beta_vector,
+    irreducible_parts,
     kleinman_asymmetry,
     quadrature_averages,
     shg_beta_tensor,
@@ -114,6 +115,64 @@ def test_a_planar_octupolar_tensor_gives_a_depolarization_ratio_of_three_halves(
     assert result.depolarization_ratio == pytest.approx(1.5, rel=1e-12)
     assert result.beta_hrs == pytest.approx(math.sqrt(8 / 21) * amplitude, rel=1e-12)
     assert np.linalg.norm(gaussian_beta_vector(beta)) == pytest.approx(0.0, abs=1e-12)
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_the_irreducible_norms_rebuild_both_polarized_averages(seed):
+    beta = _random_static_tensor(seed)
+    closed = closed_form_averages(beta)
+    rebuilt = irreducible_parts(beta).hyper_rayleigh()
+    assert rebuilt.parallel_mean_square == pytest.approx(closed.parallel_mean_square, rel=1e-12)
+    assert rebuilt.perpendicular_mean_square == pytest.approx(
+        closed.perpendicular_mean_square, rel=1e-12
+    )
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_the_dipolar_norm_is_fixed_by_the_printed_vector(seed):
+    """|beta_J=1| = sqrt(3/5) |b|, and the printed vector is 3b for a symmetric tensor."""
+    beta = _random_static_tensor(seed)
+    vector_norm = float(np.linalg.norm(gaussian_beta_vector(beta)))
+    assert irreducible_parts(beta).dipolar_norm == pytest.approx(
+        math.sqrt(3 / 5) * vector_norm / 3, rel=1e-12
+    )
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_the_two_irreducible_parts_split_the_squared_norm(seed):
+    beta = _random_static_tensor(seed)
+    parts = irreducible_parts(beta)
+    assert parts.dipolar_norm**2 + parts.octupolar_norm**2 == pytest.approx(
+        float(np.einsum("ijk,ijk->", beta, beta)), rel=1e-12
+    )
+
+
+def test_the_one_dimensional_tensor_has_anisotropy_root_two_thirds():
+    """beta_zzz alone is 3/5 dipolar by squared norm, so rho = sqrt(2/3) and DR = 5."""
+    beta = static_beta_tensor({label: 0.0 for label in BETA_STATIC_COMPONENT_LABELS} | {"zzz": 7.0})
+    parts = irreducible_parts(beta)
+    assert parts.octupolar_dipolar_ratio == pytest.approx(math.sqrt(2 / 3), rel=1e-12)
+    assert parts.hyper_rayleigh().depolarization_ratio == pytest.approx(5.0, rel=1e-12)
+
+
+def test_the_planar_octupolar_tensor_has_no_dipolar_part():
+    components = {label: 0.0 for label in BETA_STATIC_COMPONENT_LABELS}
+    components["xxx"] = 11.0
+    components["yxy"] = -11.0
+    parts = irreducible_parts(static_beta_tensor(components))
+    assert parts.dipolar_norm == pytest.approx(0.0, abs=1e-12)
+    assert parts.dipolar_fraction == pytest.approx(0.0, abs=1e-12)
+    assert parts.octupolar_dipolar_ratio > 1e12
+
+
+def test_the_irreducible_split_rejects_the_zero_tensor():
+    with pytest.raises(ValueError, match="zero tensor"):
+        irreducible_parts(np.zeros((3, 3, 3)))
+
+
+def test_the_irreducible_split_rejects_a_tensor_without_full_symmetry():
+    with pytest.raises(ValueError, match="fully symmetric"):
+        irreducible_parts(_random_shg_tensor(0))
 
 
 def test_the_shg_builder_does_not_impose_full_permutation_symmetry():

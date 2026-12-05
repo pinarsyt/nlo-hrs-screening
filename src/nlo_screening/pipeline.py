@@ -11,7 +11,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from .extract import validate_hrs_averaging, validate_raw_outputs, write_processed
+from .extract import (
+    static_irreducible_parts,
+    validate_hrs_averaging,
+    validate_raw_outputs,
+    write_processed,
+)
 from .figures import generate_all_figures
 from .inputs import regenerate_inputs, regenerate_raw_manifest
 from .levels import MOLECULES, REFERENCE_STATIC, STATIC_LEVELS
@@ -62,6 +67,7 @@ def write_statistics(stats: dict, outdir: str | Path) -> None:
     stats["cross_method_hrs_ranks"].to_csv(out / "static_HRS_cross_method_ranks.csv", index=False, lineterminator="\n")
     stats["descriptor_response"].to_csv(out / "descriptor_response_spearman.csv", index=False, lineterminator="\n")
     stats["response_pairs"].to_csv(out / "response_pair_spearman.csv", index=False, lineterminator="\n")
+    stats["bootstrap_intervals"].to_csv(out / "spearman_bootstrap_ci.csv", index=False, lineterminator="\n")
     stats["family_response_medians"].to_csv(out / "family_response_medians.csv", index=False, lineterminator="\n")
     stats["pairwise"].to_csv(out / "family_pairwise_tests.csv", index=False, lineterminator="\n")
     pca = stats["pca"]
@@ -160,6 +166,7 @@ def run_pipeline(repo_root: str | Path) -> dict:
     raw_manifest = regenerate_raw_manifest(root)
     validation = validate_raw_outputs(root)
     averaging = validate_hrs_averaging(root)
+    irreducible = static_irreducible_parts(root)
 
     df = load_master(root / "data/processed/master_molecular_descriptors.csv")
     write_statistics(complete_statistics(df), root / "results/statistics")
@@ -168,11 +175,16 @@ def run_pipeline(repo_root: str | Path) -> dict:
     averaging_path = root / "results/tables/hrs_averaging_validation.csv"
     averaging.to_csv(averaging_path, index=False, encoding="utf-8", lineterminator="\n")
     tables.append(averaging_path)
+    irreducible_path = root / "results/tables/static_tensor_irreducible_parts.csv"
+    irreducible.to_csv(irreducible_path, index=False, encoding="utf-8", lineterminator="\n")
+    tables.append(irreducible_path)
     if not validation["pass"].all():
         failed = validation.loc[~validation["pass"]]
         raise RuntimeError(f"Raw-output validation failed for {len(failed)} file(s); see {root / 'results/tables'}")
     if not averaging["pass"].all():
         raise RuntimeError(f"HRS averaging cross-check failed; see {averaging_path}")
+    if not irreducible["pass"].all():
+        raise RuntimeError(f"Irreducible-part reconstruction failed; see {irreducible_path}")
     # Fingerprint and evidence pack last: the pack quotes the tables above, so it is
     # written only once they exist and have passed their own checks.
     fingerprint = write_dataset_fingerprint(root, processed)
@@ -189,6 +201,9 @@ def run_pipeline(repo_root: str | Path) -> dict:
         ),
         "max_orientation_relative_difference": float(
             averaging["orientation_relative_difference"].max()
+        ),
+        "max_irreducible_relative_difference": float(
+            irreducible["irreducible_relative_difference"].max()
         ),
         "figures": [str(path) for path in figures],
         "tables": [str(path) for path in tables],

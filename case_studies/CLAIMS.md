@@ -8,8 +8,8 @@ study in `case_studies/` measures something the repository does not claim.
 Fourteen claims are mapped onto eight studies. There are fewer studies than claims
 because three studies each cover more than one claim, as the table records.
 
-Three further claims concern the provenance artefacts rather than a result of the study.
-They are measured by the test suite rather than by a case study, and are listed in their own
+Five further claims concern the provenance artefacts or a mathematical identity rather than a
+result of the study. They are measured by the test suite rather than by a case study, and are listed in their own
 section below.
 
 ## Claims
@@ -46,19 +46,21 @@ section below.
 
 ## Claims measured by the test suite rather than by a study
 
-These three concern the integrity of a committed artefact, not a property of the molecule
-library, so the measurement belongs in the suite where it runs on every change.
+These five concern the integrity of a committed artefact or an identity of the averaging, not
+a property of the molecule library, so the measurement belongs in the suite where it runs on every change.
 
 | ID | Claim | Stated in | Measured by |
 |---|---|---|---|
 | C15 | `data/raw/dataset_fingerprint.json` carries the SHA-256 of all 240 deposited outputs and of all seven processed tables, and each block's envelope is the hash of that block's listing sorted by path. | `README.md`, `docs/REPRODUCIBILITY_NOTES.md` 14 | `tests/test_provenance.py` |
 | C16 | Every headline number in `results/evidence_pack.json` is read out of the file and the column or key it names, and only the pack's run block differs between two runs of the same checkout. | `README.md`, `docs/REPRODUCIBILITY_NOTES.md` 15 | `tests/test_provenance.py` |
 | C17 | `docs/decision_log.jsonl` is readable JSONL, one category per entry, each carrying a date, a choice, a rationale and the alternatives considered. | `docs/REPRODUCIBILITY_NOTES.md` 17 | `tests/test_provenance.py` |
+| C18 | The norms of the dipolar and octupolar parts of a fully symmetric static tensor alone rebuild both polarized averages; the printed vector fixes the dipolar norm and is blind to the octupolar one; the depolarization ratio is 9, 5 and 1.5 for a purely dipolar, a one-dimensional and a purely octupolar tensor. | `README.md`, `docs/REPRODUCIBILITY_NOTES.md` 10 | `tests/test_hyper_rayleigh.py`, and per molecule in `results/tables/static_tensor_irreducible_parts.csv`, which the pipeline refuses to finish without |
+| C19 | The bootstrap intervals are BCa intervals from paired resampling, reproduced exactly by one seed, and the vectorized coefficient they resample is Spearman's rho. | `README.md`, `docs/REPRODUCIBILITY_NOTES.md` 16 | `tests/test_statistics.py` |
 
-The statement in `docs/REPRODUCIBILITY_NOTES.md` 16, that the analysis sets no random seed
-because it draws no pseudo-random numbers, needs no separate measurement: it is the reason
-note 12 holds, and every study's byte-for-byte comparison against its committed reference
-would fail on a run that drew one.
+The statement in `docs/REPRODUCIBILITY_NOTES.md` 16, that the bootstrap intervals are the
+only pseudo-random step and are fixed by one seed, is measured by
+`tests/test_statistics.py`, which computes the interval table twice and requires the two
+to be identical.
 
 ## Claims whose finding narrowed the statement
 

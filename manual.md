@@ -328,7 +328,7 @@ pytest 9.2.0
 ```
 
 Then run the fast half of the test suite, which touches no file in `data/raw/` and takes
-about 12 seconds:
+a few seconds:
 
 ```bash
 python -m pytest -q -m "not slow"
@@ -337,7 +337,7 @@ python -m pytest -q -m "not slow"
 Expected final line:
 
 ```
-130 passed, 12 deselected in 11.64s
+156 passed, 12 deselected in 4.61s
 ```
 
 The elapsed time varies with the machine. The counts do not. Lines of `.` characters above
@@ -361,7 +361,7 @@ python -m pip install -e .
 Expected final line:
 
 ```
-Successfully installed nlo-multidescriptor-screening-1.0.0
+Successfully installed nlo-multidescriptor-screening-1.1.0
 ```
 
 This writes a build-metadata directory, `src/nlo_multidescriptor_screening.egg-info/`, into
@@ -412,7 +412,7 @@ Processed tables written: 7
   data/processed/static_electronic_nlo.csv
   data/processed/td_dft_states_M1-M30.csv
 Figures written: 16
-Result tables written: 11
+Result tables written: 12
 Output validation passed: True
 HRS averaging cross-check passed: True
   closed form vs quadrature, largest relative difference: 1.63e-15
@@ -485,16 +485,18 @@ A per-column description of every one of these tables is in `docs/DATA_DICTIONAR
 
 ### 3.3 Statistics, `results/statistics/`
 
-Fourteen files. `statistics_summary.json` is the one to open first: it carries the reference
+Fifteen files. `statistics_summary.json` is the one to open first: it carries the reference
 level of theory, the family comparison, the partial-rank analysis, the variance explained by
 the first two principal components, the rank correlations between the response measures, and
-the ridge diagnostics. The thirteen CSV files beside it hold the full matrices:
+the ridge diagnostics. The fourteen CSV files beside it hold the full matrices:
 `spearman_rho.csv` and `spearman_pvalues.csv` (descriptor matrix),
 `static_beta_cross_method_rho.csv` and `static_HRS_cross_method_rho.csv` with their p-value
 counterparts (agreement across the four levels of theory, two files each),
 `descriptor_response_spearman.csv` (pooled and family-resolved associations),
 `response_pair_spearman.csv`, `family_response_medians.csv`, `family_pairwise_tests.csv`,
-`static_HRS_cross_method_ranks.csv`, `pca_scores.csv` and `pca_loadings.csv`.
+`static_HRS_cross_method_ranks.csv`, `pca_scores.csv`, `pca_loadings.csv`, and
+`spearman_bootstrap_ci.csv`, the 95 % BCa bootstrap interval of every response-pair rho and
+of the orbital-gap and permanent-dipole associations, pooled and per family.
 
 ### 3.4 Ranked and diagnostic tables, `results/tables/`
 
@@ -509,6 +511,7 @@ counterparts (agreement across the four levels of theory, two files each),
 | `frequency_no_imag_lowest.csv` | Imaginary-mode count and lowest harmonic frequency per molecule. |
 | `raw_output_validation.csv` | One row per archived output: normal termination, required section found, pass or fail, and a detail column. 240 rows. |
 | `hrs_averaging_validation.csv` | One row per molecule and response block: the HRS amplitude, the depolarization ratio, the Kleinman asymmetry, and the three independent agreement checks. 150 rows. |
+| `static_tensor_irreducible_parts.csv` | One row per molecule and static level: the norms of the dipolar (J = 1) and octupolar (J = 3) parts of the static tensor, their ratio, the dipolar fraction, and the check that the two norms alone rebuild the HRS amplitude and ratio. 120 rows. |
 
 ### 3.5 Figures, `results/figures/`
 
@@ -551,7 +554,7 @@ written by hand and committed.
 | Path | Content |
 |---|---|
 | `data/raw/dataset_fingerprint.json` | SHA-256 of each of the 240 deposited outputs and of each of the seven processed tables, with one envelope hash per block. The envelope is the hash of the block's `sha256sum`-style listing sorted by path, so `sha256sum <the files of a block in that order> \| sha256sum` reproduces it. Committed, and checked against the tree by `tests/test_provenance.py`. |
-| `results/evidence_pack.json` | The signature of one run: package version, the commit of the checkout when git is available, the SHA-256 of `requirements.lock.txt`, the interpreter and platform, both fingerprint envelopes, the UTC start and finish of the run, the seed position, and seventeen headline numbers, each with the file and the column or key it was read from. Not committed, because its run block cannot be stated truthfully by a file inside the commit; any run rewrites it. |
+| `results/evidence_pack.json` | The signature of one run: package version, the commit of the checkout when git is available, the SHA-256 of `requirements.lock.txt`, the interpreter and platform, both fingerprint envelopes, the UTC start and finish of the run, the seed position, and eighteen headline numbers, each with the file and the column or key it was read from. Not committed, because its run block cannot be stated truthfully by a file inside the commit; any run rewrites it. |
 | `docs/decision_log.jsonl` | One JSON object per line: date, category, choice, rationale, alternatives considered. The analysis choices a reviewer could question, from the reference level of theory to the two molecules whose convergence criterion was recorded rather than rerun. |
 
 Open the evidence pack first when you want to check a number you read elsewhere: every
@@ -708,7 +711,7 @@ Archived Gaussian outputs parsed: 240
 Gaussian inputs written: 240
 Processed tables written: 7
 Figures written: 16
-Result tables written: 11
+Result tables written: 12
 Output validation passed: True
 ```
 
@@ -779,11 +782,11 @@ python -m pytest -q -m "not slow"
 Expected final line:
 
 ```
-130 passed, 12 deselected in 11.64s
+156 passed, 12 deselected in 4.61s
 ```
 
-These 130 tests need no file from `data/raw/`. Run this first after any change; it takes
-about 12 seconds.
+These 156 tests need no file from `data/raw/`. Run this first after any change; it takes
+a few seconds.
 
 ### 6.2 The whole suite
 
@@ -794,7 +797,7 @@ python -m pytest -q
 Expected final line:
 
 ```
-142 passed in 68.49s (0:01:08)
+168 passed in 76.13s (0:01:16)
 ```
 
 Runtime: one to three minutes, depending on the disk and on whether the archive is already

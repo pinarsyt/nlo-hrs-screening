@@ -28,6 +28,7 @@ than a restatement of it.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from itertools import permutations
 from typing import Final, Mapping
@@ -194,6 +195,76 @@ def quadrature_averages(
     parallel = float(node_weights @ projection**2)
     amplitude_square = float(node_weights @ np.einsum("ni,ni->n", amplitude, amplitude))
     return HyperRayleigh(parallel, 0.5 * (amplitude_square - parallel))
+
+
+FULL_SYMMETRY_TOLERANCE: Final = 1e-12
+
+# Rotational-invariant weights of the two irreducible parts in the polarized averages
+# of a fully permutation-symmetric tensor. A pure dipolar part gives DR = 9, a pure
+# octupolar part DR = 3/2, and the one-dimensional tensor with beta_zzz alone, which
+# is 3/5 dipolar by squared norm, gives DR = 5.
+DIPOLAR_PARALLEL_WEIGHT: Final = 9.0 / 45.0
+OCTUPOLAR_PARALLEL_WEIGHT: Final = 6.0 / 105.0
+DIPOLAR_PERPENDICULAR_WEIGHT: Final = 1.0 / 45.0
+OCTUPOLAR_PERPENDICULAR_WEIGHT: Final = 4.0 / 105.0
+
+
+@dataclass(frozen=True)
+class IrreducibleParts:
+    """Norms of the dipolar (J = 1) and octupolar (J = 3) parts of a symmetric tensor."""
+
+    dipolar_norm: float
+    octupolar_norm: float
+
+    @property
+    def octupolar_dipolar_ratio(self) -> float:
+        """|beta_J=3| / |beta_J=1|, infinite for a purely octupolar tensor."""
+        if self.dipolar_norm == 0.0:
+            return math.inf
+        return self.octupolar_norm / self.dipolar_norm
+
+    @property
+    def dipolar_fraction(self) -> float:
+        """Phi_J=1 = |beta_J=1| / (|beta_J=1| + |beta_J=3|), between 0 and 1."""
+        return self.dipolar_norm / (self.dipolar_norm + self.octupolar_norm)
+
+    def hyper_rayleigh(self) -> HyperRayleigh:
+        """The two polarized averages rebuilt from the irreducible norms alone."""
+        dipolar = self.dipolar_norm**2
+        octupolar = self.octupolar_norm**2
+        return HyperRayleigh(
+            DIPOLAR_PARALLEL_WEIGHT * dipolar + OCTUPOLAR_PARALLEL_WEIGHT * octupolar,
+            DIPOLAR_PERPENDICULAR_WEIGHT * dipolar + OCTUPOLAR_PERPENDICULAR_WEIGHT * octupolar,
+        )
+
+
+def irreducible_parts(beta: np.ndarray) -> IrreducibleParts:
+    """Split a fully permutation-symmetric tensor into its J = 1 and J = 3 parts.
+
+    With b_i = sum_j beta_ijj, the dipolar part is
+    (b_i delta_jk + b_j delta_ik + b_k delta_ij) / 5 and the octupolar part is the
+    remainder. The dipolar part carries the whole of the vector contraction, so
+    |beta_J=1| = sqrt(3/5) |b|, while the octupolar part contracts to zero and is
+    invisible to the vector Gaussian prints. A dynamic tensor without full Kleinman
+    symmetry also carries J = 0 and J = 2 parts and is rejected, as is the zero tensor,
+    which has no dipolar fraction.
+    """
+    if not np.any(beta):
+        raise ValueError("The zero tensor has no irreducible split.")
+    if kleinman_asymmetry(beta) > FULL_SYMMETRY_TOLERANCE:
+        raise ValueError("The irreducible split here requires a fully symmetric tensor.")
+    trace = np.einsum("ijj->i", beta)
+    identity = np.eye(3)
+    dipolar = (
+        np.einsum("i,jk->ijk", trace, identity)
+        + np.einsum("j,ik->ijk", trace, identity)
+        + np.einsum("k,ij->ijk", trace, identity)
+    ) / 5.0
+    octupolar = beta - dipolar
+    return IrreducibleParts(
+        float(np.sqrt(np.einsum("ijk,ijk->", dipolar, dipolar))),
+        float(np.sqrt(np.einsum("ijk,ijk->", octupolar, octupolar))),
+    )
 
 
 def relative_difference(first: HyperRayleigh, second: HyperRayleigh) -> float:

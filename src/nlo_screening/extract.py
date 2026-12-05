@@ -18,6 +18,7 @@ from .hyper_rayleigh import (
     HyperRayleigh,
     closed_form_averages,
     gaussian_beta_vector,
+    irreducible_parts,
     kleinman_asymmetry,
     quadrature_averages,
     relative_difference,
@@ -497,6 +498,45 @@ def validate_hrs_averaging(repo_root: str | Path) -> pd.DataFrame:
             )
         )
     return _ordered(pd.DataFrame(rows), "stage", "method")
+
+
+IRREDUCIBLE_TOLERANCE = 1e-12
+
+
+def static_irreducible_parts(repo_root: str | Path) -> pd.DataFrame:
+    """Dipolar (J = 1) and octupolar (J = 3) norms of every static tensor.
+
+    One row per molecule and static level of theory. The HRS amplitude and the
+    depolarization ratio are rebuilt from the two norms alone and compared with the
+    closed-form averages of the same tensor, so the split is checked against the
+    published averaging route on every row.
+    """
+    families = molecule_families().set_index("Molecule")["Family"]
+    rows = []
+    for level in STATIC_LEVELS:
+        for molecule in MOLECULES:
+            text = gaussian.read_text(output_path(repo_root, level, molecule))
+            tensor = static_beta_tensor(gaussian.parse_static_beta_components(text, "input"))
+            parts = irreducible_parts(tensor)
+            rebuilt = parts.hyper_rayleigh()
+            difference = relative_difference(rebuilt, closed_form_averages(tensor))
+            rows.append(
+                {
+                    "Molecule": molecule,
+                    "Family": families[molecule],
+                    "method": level.slug,
+                    "file": f"data/raw/{level.directory}/{molecule}.out",
+                    "beta_J1_au": parts.dipolar_norm,
+                    "beta_J3_au": parts.octupolar_norm,
+                    "octupolar_dipolar_ratio": parts.octupolar_dipolar_ratio,
+                    "dipolar_fraction": parts.dipolar_fraction,
+                    "beta_HRS_au": rebuilt.beta_hrs,
+                    "depolarization_ratio": rebuilt.depolarization_ratio,
+                    "irreducible_relative_difference": difference,
+                    "pass": bool(difference <= IRREDUCIBLE_TOLERANCE),
+                }
+            )
+    return _ordered(pd.DataFrame(rows), "method")
 
 
 def validate_raw_outputs(repo_root: str | Path) -> pd.DataFrame:

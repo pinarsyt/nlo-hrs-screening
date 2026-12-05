@@ -5,8 +5,15 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.stats import spearmanr
 
-from nlo_screening.statistics import holm_adjust, partial_spearman
+from nlo_screening.statistics import (
+    BOOTSTRAP_SEED,
+    _spearman_along_axis,
+    holm_adjust,
+    partial_spearman,
+    spearman_bootstrap_intervals,
+)
 
 
 def test_holm_adjust_reproduces_the_step_down_sequence_by_hand():
@@ -122,3 +129,91 @@ def test_partial_spearman_reports_a_perfect_residual_correlation_without_dividin
     assert rho == pytest.approx(1.0, rel=1e-12)
     assert np.isfinite(pvalue)
     assert pvalue == pytest.approx(0.0, abs=1e-6)
+
+
+def _bootstrap_library() -> pd.DataFrame:
+    rng = np.random.default_rng(3)
+    first = rng.normal(size=30)
+    families = ["Ar-substituted"] * 10 + ["R-substituted"] * 10 + ["π-bridge"] * 10
+    return pd.DataFrame(
+        {
+            "Molecule": [f"M{number}" for number in range(1, 31)],
+            "Family": families,
+            "a": first,
+            "b": first + rng.normal(scale=0.7, size=30),
+        }
+    )
+
+
+def _bootstrap_requests(library: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    rho = float(spearmanr(library["a"], library["b"]).statistic)
+    pairs = pd.DataFrame(
+        [{"comparison": "a vs b", "first_column": "a", "second_column": "b", "spearman_rho": rho}]
+    )
+    descriptors = pd.DataFrame(
+        columns=["scope", "predictor", "predictor_column", "response", "response_column", "spearman_rho"]
+    )
+    return pairs, descriptors
+
+
+def test_the_vectorized_spearman_matches_scipy_row_by_row():
+    rng = np.random.default_rng(5)
+    first = rng.normal(size=(4, 12))
+    second = first + rng.normal(size=(4, 12))
+    expected = [spearmanr(x, y).statistic for x, y in zip(first, second)]
+    assert _spearman_along_axis(first, second) == pytest.approx(expected, rel=1e-12)
+
+
+def test_the_bootstrap_interval_brackets_rho_and_is_reproduced_by_the_seed():
+    library = _bootstrap_library()
+    pairs, descriptors = _bootstrap_requests(library)
+    first = spearman_bootstrap_intervals(pairs, descriptors, library)
+    second = spearman_bootstrap_intervals(pairs, descriptors, library)
+    pd.testing.assert_frame_equal(first, second)
+    row = first.iloc[0]
+    assert row["ci_low"] < row["spearman_rho"] < row["ci_high"]
+    assert -1.0 <= row["ci_low"] and row["ci_high"] <= 1.0
+    assert row["seed"] == BOOTSTRAP_SEED
+
+
+def test_the_bootstrap_covers_the_selected_descriptors_in_every_scope():
+    library = _bootstrap_library()
+    pairs, _ = _bootstrap_requests(library)
+    descriptors = pd.DataFrame(
+        [
+            {
+                "scope": scope,
+                "predictor": predictor,
+                "predictor_column": "a",
+                "response": "static HRS",
+                "response_column": "b",
+                "spearman_rho": 0.5,
+            }
+            for scope in ("M1-M30", "M11-M20")
+            for predictor in ("orbital gap", "permanent dipole", "isotropic polarizability")
+        ]
+    )
+    table = spearman_bootstrap_intervals(pairs, descriptors, library)
+    assert len(table) == 1 + 4
+    assert set(table["scope"]) == {"M1-M30", "M11-M20"}
+    assert table.loc[table["scope"] == "M11-M20", "n"].eq(10).all()
+    assert not table["comparison"].str.contains("isotropic polarizability").any()
+
+
+def test_the_bootstrap_refuses_a_descriptor_table_without_its_predictors():
+    library = _bootstrap_library()
+    pairs, _ = _bootstrap_requests(library)
+    descriptors = pd.DataFrame(
+        [
+            {
+                "scope": "M1-M30",
+                "predictor": "isotropic polarizability",
+                "predictor_column": "a",
+                "response": "static HRS",
+                "response_column": "b",
+                "spearman_rho": 0.5,
+            }
+        ]
+    )
+    with pytest.raises(ValueError, match="bootstrap predictors"):
+        spearman_bootstrap_intervals(pairs, descriptors, library)

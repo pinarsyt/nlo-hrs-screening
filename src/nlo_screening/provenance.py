@@ -21,6 +21,7 @@ import pandas as pd
 
 from . import __version__
 from .levels import ALL_LEVELS, MOLECULES
+from .statistics import BOOTSTRAP_SEED
 
 FINGERPRINT_VERSION = 1
 EVIDENCE_PACK_VERSION = 1
@@ -43,12 +44,13 @@ PROCESSED_SERIALISATION = (
 )
 
 SEED_NOTE = (
-    "The analysis draws no pseudo-random numbers, so no seed is set. PCA(n_components=2) "
-    "resolves to a deterministic exact solver rather than the randomized one, Ridge("
-    "alpha=10) to the closed-form solver, and leave-one-out splitting is ordered; no "
-    "estimator in the pipeline takes a random_state. The only seeds in the repository are "
-    "the NumPy generator seeds inside tests/test_hyper_rayleigh.py, which build synthetic "
-    "tensors for the averaging identities and touch no deposited value."
+    "The analysis draws pseudo-random numbers in one place only: the BCa bootstrap "
+    "intervals in results/statistics/spearman_bootstrap_ci.csv, which resample molecules "
+    "from a single NumPy generator seeded with BOOTSTRAP_SEED. Every other step is "
+    "deterministic: PCA(n_components=2) resolves to an exact solver rather than the "
+    "randomized one, Ridge(alpha=10) to the closed-form solver, and leave-one-out "
+    "splitting is ordered. The other seeds in the repository are the NumPy generator "
+    "seeds inside the tests, which build synthetic inputs and touch no deposited value."
 )
 
 
@@ -273,6 +275,7 @@ def _method_sensitivity_claims(root: Path) -> list[dict]:
 
 
 AVERAGING_TABLE = "results/tables/hrs_averaging_validation.csv"
+IRREDUCIBLE_TABLE = "results/tables/static_tensor_irreducible_parts.csv"
 
 AVERAGING_MAXIMA = (
     (
@@ -319,6 +322,18 @@ def _averaging_claims(root: Path) -> list[dict]:
             AVERAGING_TABLE,
             "largest value of column kleinman_asymmetry over the rows whose "
             "response_block is not Beta(0;0,0)",
+        )
+    )
+    irreducible = pd.read_csv(root / IRREDUCIBLE_TABLE)
+    claims.append(
+        _claim(
+            "irreducible_max_relative_difference",
+            "Largest relative difference between the HRS amplitude and ratio rebuilt from "
+            "the dipolar and octupolar norms alone and the closed-form averages, over all "
+            "static tensors",
+            float(irreducible["irreducible_relative_difference"].max()),
+            IRREDUCIBLE_TABLE,
+            "largest value of column irreducible_relative_difference over all 120 rows",
         )
     )
     claims.append(
@@ -422,7 +437,7 @@ def evidence_pack(repo_root: str | Path, started_utc: str | None = None) -> dict
                 "envelope_sha256"
             ],
         },
-        "seeds": {"seeds_in_play": [], "note": SEED_NOTE},
+        "seeds": {"seeds_in_play": [BOOTSTRAP_SEED], "note": SEED_NOTE},
         "decision_log": "docs/decision_log.jsonl",
         "claims": headline_claims(root),
     }

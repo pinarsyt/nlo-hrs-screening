@@ -7,7 +7,7 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
-from scipy.stats import kruskal, mannwhitneyu, pearsonr, rankdata, spearmanr
+from scipy.stats import bootstrap, kruskal, mannwhitneyu, pearsonr, rankdata, spearmanr
 from scipy.stats import t as student_t
 from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
@@ -274,6 +274,88 @@ def cross_method_hrs_ranks(df: pd.DataFrame) -> pd.DataFrame:
     return ranks
 
 
+# The one pseudo-random draw in the analysis. The seed is fixed so the intervals are
+# reproduced byte for byte; it is recorded in the evidence pack and the decision log.
+BOOTSTRAP_SEED = 1064
+BOOTSTRAP_RESAMPLES = 10_000
+BOOTSTRAP_CONFIDENCE = 0.95
+BOOTSTRAP_PREDICTORS = ("orbital gap", "permanent dipole")
+
+
+def _spearman_along_axis(first: np.ndarray, second: np.ndarray, axis: int = -1) -> np.ndarray:
+    """Spearman's rho of paired samples along ``axis``, for vectorized resampling."""
+    first_ranks = rankdata(first, axis=axis)
+    second_ranks = rankdata(second, axis=axis)
+    first_ranks = first_ranks - first_ranks.mean(axis=axis, keepdims=True)
+    second_ranks = second_ranks - second_ranks.mean(axis=axis, keepdims=True)
+    covariance = (first_ranks * second_ranks).sum(axis=axis)
+    scale = np.sqrt((first_ranks**2).sum(axis=axis) * (second_ranks**2).sum(axis=axis))
+    return covariance / scale
+
+
+def spearman_bootstrap_intervals(
+    response_pairs: pd.DataFrame, descriptor_response: pd.DataFrame, df: pd.DataFrame
+) -> pd.DataFrame:
+    """BCa bootstrap intervals for the response-pair and selected descriptor correlations.
+
+    Molecules are resampled in pairs, so each resample keeps every molecule's two
+    values together. All rows draw from one generator seeded with ``BOOTSTRAP_SEED``
+    in table order, which makes the table reproducible. The intervals describe the
+    sampling spread of rho within this library; like the p values, they are
+    exploratory and are not adjusted for the number of rows.
+    """
+    generator = np.random.default_rng(BOOTSTRAP_SEED)
+    scopes = dict(_family_scopes(df))
+    requests = [
+        ("M1-M30", row.comparison, row.first_column, row.second_column, row.spearman_rho)
+        for row in response_pairs.itertuples()
+    ]
+    selected = descriptor_response.loc[descriptor_response["predictor"].isin(BOOTSTRAP_PREDICTORS)]
+    missing = set(BOOTSTRAP_PREDICTORS).difference(selected["predictor"])
+    if missing and not descriptor_response.empty:
+        raise ValueError(f"No descriptor-response rows for the bootstrap predictors {sorted(missing)}")
+    requests += [
+        (
+            row.scope,
+            f"{row.predictor} vs {row.response}",
+            row.predictor_column,
+            row.response_column,
+            row.spearman_rho,
+        )
+        for row in selected.itertuples()
+    ]
+    rows = []
+    for scope, comparison, first_column, second_column, rho in requests:
+        subset = scopes[scope]
+        result = bootstrap(
+            (subset[first_column].to_numpy(), subset[second_column].to_numpy()),
+            _spearman_along_axis,
+            paired=True,
+            vectorized=True,
+            n_resamples=BOOTSTRAP_RESAMPLES,
+            confidence_level=BOOTSTRAP_CONFIDENCE,
+            method="BCa",
+            random_state=generator,
+        )
+        rows.append(
+            {
+                "scope": scope,
+                "comparison": comparison,
+                "first_column": first_column,
+                "second_column": second_column,
+                "n": int(len(subset)),
+                "spearman_rho": float(rho),
+                "ci_low": float(result.confidence_interval.low),
+                "ci_high": float(result.confidence_interval.high),
+                "confidence_level": BOOTSTRAP_CONFIDENCE,
+                "method": "BCa",
+                "resamples": BOOTSTRAP_RESAMPLES,
+                "seed": BOOTSTRAP_SEED,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def family_response_medians(df: pd.DataFrame) -> pd.DataFrame:
     """Median of each response measure within each structural family."""
     rows = []
@@ -307,6 +389,8 @@ def complete_statistics(df: pd.DataFrame) -> dict:
     hrs_rho, hrs_p = cross_method_static_hrs(df)
     vector_hrs = spearmanr(df["beta_static_au"], df["beta_HRS_au"])
     static_dynamic_hrs = spearmanr(df["beta_HRS_au"], df["beta_HRS_1064_au"])
+    response_pairs = response_pair_spearman(df)
+    descriptor_response = descriptor_response_spearman(df)
     return {
         "spearman_rho": rho,
         "spearman_p": pvals,
@@ -315,8 +399,9 @@ def complete_statistics(df: pd.DataFrame) -> dict:
         "cross_method_hrs_rho": hrs_rho,
         "cross_method_hrs_p": hrs_p,
         "cross_method_hrs_ranks": cross_method_hrs_ranks(df),
-        "descriptor_response": descriptor_response_spearman(df),
-        "response_pairs": response_pair_spearman(df),
+        "descriptor_response": descriptor_response,
+        "response_pairs": response_pairs,
+        "bootstrap_intervals": spearman_bootstrap_intervals(response_pairs, descriptor_response, df),
         "family_response_medians": family_response_medians(df),
         "vector_hrs": {"rho": float(vector_hrs.statistic), "p": float(vector_hrs.pvalue)},
         "static_dynamic_hrs": {

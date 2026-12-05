@@ -19,6 +19,7 @@ from nlo_screening.provenance import (
     file_digests,
     sha256_file,
 )
+from nlo_screening.statistics import BOOTSTRAP_SEED
 
 ROOT = Path(__file__).resolve().parents[1]
 DECISION_LOG = ROOT / "docs/decision_log.jsonl"
@@ -73,7 +74,7 @@ def test_the_evidence_pack_quotes_the_tables_it_cites():
     pack = evidence_pack(ROOT)
     claims = {claim["claim"]: claim for claim in pack["claims"]}
     # The documentation states the count, so a claim added here without a note there fails.
-    assert len(pack["claims"]) == len(claims) == 17
+    assert len(pack["claims"]) == len(claims) == 18
     summary = json.loads(
         (ROOT / "results/statistics/statistics_summary.json").read_text(encoding="utf-8")
     )
@@ -98,7 +99,7 @@ def test_the_evidence_pack_separates_the_run_block_from_the_deterministic_conten
     assert set(pack["run"]) == {"started_utc", "completed_utc", "git_commit"}
     assert pack["environment"]["package_version"]
     assert pack["environment"]["lock_file_sha256"] == sha256_file(ROOT / "requirements.lock.txt")
-    assert pack["seeds"]["seeds_in_play"] == []
+    assert pack["seeds"]["seeds_in_play"] == [BOOTSTRAP_SEED]
     assert pack["dataset_fingerprint"]["path"] == FINGERPRINT_PATH
 
 
