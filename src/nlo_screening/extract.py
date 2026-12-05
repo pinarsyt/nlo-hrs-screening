@@ -283,7 +283,7 @@ def write_optimized_xyz(repo_root: str | Path, outdir: str | Path) -> list[Path]
         elements, coordinates = optimized_geometry(repo_root, molecule)
         lines = [
             str(len(elements)),
-            f"{molecule} {FREQUENCY.label} tight-optimized geometry (standard orientation)",
+            f"{molecule} {FREQUENCY.label} frequency-stage geometry (standard orientation)",
         ]
         for element, (x, y, z) in zip(elements, coordinates):
             lines.append(f"{element:<2s} {x:>14.8f} {y:>14.8f} {z:>14.8f}")
