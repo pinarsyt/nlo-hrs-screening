@@ -1,0 +1,164 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 04: magnitude and order of the static response across
+levels of theory}}
+
+\begin{document}
+
+\studyheader{04}{Magnitude and order of the static response\\ across levels of theory}{claim C7}
+
+The study separates two questions the four archived static levels of theory can answer:
+how far the absolute hyperpolarizability moves when the functional or the basis set
+changes, and whether the ordering of the library survives that change. It reports the
+median, smallest and largest value at each level, the per-molecule ratio of the largest
+to the smallest value across levels, the pairwise rank agreement for both response
+measures, and the leading three molecules by amplitude at each level.
+
+It validates claim C7 (the absolute magnitudes are level-dependent while the ranking is
+stable, which is what licenses reporting a single-level screening order at all).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+Changing the functional or adding diffuse functions moves the absolute
+hyperpolarizability substantially while leaving the order of the library intact, so the
+ranked analysis reported at the reference level is not an artefact of that level.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item the median per-molecule ratio between the largest and smallest value across the
+        four levels is below 1.5, in which case there is no magnitude sensitivity to
+        reconcile and the claim is vacuous;
+  \item any pairwise rank agreement between two levels falls to 0.9 or below, for either
+        response measure, in which case a single-level ranking could not be reported;
+  \item any pairwise rank agreement fails to reach $p < 10^{-10}$;
+  \item the leading three molecules by amplitude differ in membership between levels.
+\end{itemize}
+
+\subsection*{Expectation}
+
+Magnitudes differ by roughly a factor of two; every pairwise rank agreement stays above
+0.9; the leading three are the same three everywhere.
+
+\subsection*{Finding}
+
+The median per-molecule ratio across the four levels is 1.78, with a smallest of 1.26
+and a largest of 120.77 for M4. The smallest pairwise rank agreement is 0.9635 for the
+vector contraction and 0.9862 for the amplitude, with largest $p$ values of
+\ee{1.45}{-17} and \ee{2.03}{-23}. The leading three by amplitude are M27, M28 and M12
+at every level; their membership is identical at all four levels and their order differs
+at one, the reference level, which interchanges M28 and M12.
+
+\section{Inputs and command}
+
+The study reads one processed table, \texttt{data/processed/\allowbreak
+master\_molecular\_descriptors.csv}, which carries both response measures of all 30
+molecules at the four archived static levels of theory.
+
+\begin{invocation}
+python case_studies/04_cross_functional_rank_persistence/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 04: magnitude and order of the static response across levels of theory
+
+molecules                              30
+levels of theory                       4
+
+vector contraction, median over the library (a.u.)
+  B3PW91/6-31G(d,p)            480.35   min       0.12   max     47755.78
+  CAM-B3LYP/6-31G(d,p)         321.62   min       0.35   max     21728.98
+  CAM-B3LYP/6-31+G(d,p)        293.47   min       0.83   max     25227.24
+  M06-2X/6-31G(d,p)            330.46   min      14.91   max     22515.56
+
+ratio of the largest to the smallest value a molecule takes across the four levels
+  median                               1.78
+  smallest                             1.26
+  largest                              120.77  (M4)
+
+pairwise rank agreement across the levels (Spearman, off-diagonal)
+  vector contraction, smallest rho     0.9635
+  vector contraction, largest p        1.45e-17
+  HRS amplitude, smallest rho          0.9862
+  HRS amplitude, largest p             2.03e-23
+
+leading 3 molecules by static HRS amplitude at each level
+  B3PW91/6-31G(d,p)      M27, M28, M12
+  CAM-B3LYP/6-31G(d,p)   M27, M28, M12
+  CAM-B3LYP/6-31+G(d,p)  M27, M12, M28
+  M06-2X/6-31G(d,p)      M27, M28, M12
+distinct shortlists by membership      1
+distinct shortlists by order           2
+\end{report}
+
+\section{Interpretation}
+
+The two findings are both necessary. A median factor of 1.78 between the largest and
+smallest value a molecule takes across the four levels means an absolute
+hyperpolarizability quoted from one level is not transferable: the library median runs
+from 293\,a.u. at the reference level to 480\,a.u. at B3PW91/6-31G(d,p), and B3PW91 puts
+the largest value in the library at 47756\,a.u. against 25227\,a.u. at the reference
+level. A rank agreement of at least 0.96 over the same four levels means the order is
+transferable. A screening study reports the order, so the order is what has to be
+stable, and it is.
+
+The exception is informative. M4 takes values differing by a factor of 121 across the
+four levels, from 0.12\,a.u. to 14.91\,a.u. That is not a failure of the calculation; it
+is what happens to a near-vanishing response, where the residual is set by how
+completely the functional and the basis set cancel contributions that nearly cancel
+exactly. The rank of such a molecule is stable, because it is last everywhere, while
+its value is not, and a reader quoting the absolute value of a weak responder from one
+level would be quoting noise. This is also the molecule whose amplitude falls at the
+fundamental in study 05.
+
+The one place the levels disagree about order is the second and third amplitude, which
+the three 6-31G(d,p) levels put as M28 then M12 and the reference level, with diffuse
+functions, puts as M12 then M28. The membership of the leading three is unaffected.
+That is the resolution limit of this comparison: it supports the leading set, not the
+internal order within it.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 2.4\,s \\
+  repeated run & 3.7\,s \\
+  \bottomrule
+\end{tabularx}
+
+The study reads one processed table; the time is interpreter and import startup.
+
+\subsection*{Reproducibility assessment}
+
+Deterministic. The magnitudes come from the deposited table and the rank statistics are
+computed on ranks, so the reported values do not depend on the platform.
+
+\end{document}

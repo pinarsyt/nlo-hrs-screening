@@ -1,0 +1,188 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 08: exploratory descriptor diagnostics}}
+
+\begin{document}
+
+\studyheader{08}{Exploratory descriptor diagnostics}{claims C13 and C14}
+
+The study recomputes the two exploratory diagnostics the documentation reports: the
+leave-one-out ridge regression of the static response on six standardized descriptors,
+and the rank association of each descriptor with each response measure, pooled over the
+library and within each family of ten.
+
+It validates claim C13 (the reported ridge diagnostics are what this implementation
+produces) and claim C14 (the descriptor-response associations are exploratory and not
+uniform across the families, so the pooled coefficient does not describe any one
+family).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+The descriptor diagnostics are exploratory. The ridge fit is a diagnostic of how much of
+the response the descriptors account for, not a predictive model, and the pooled rank
+associations do not transfer to the individual families.
+
+\subsection*{Falsification condition}
+
+The claim fails in either direction, and \texttt{run.py} asserts both edges:
+
+\begin{itemize}
+  \item a leave-one-out $Q^2$ above 0.9 would make the ridge fit a predictive model, and
+        describing it as exploratory would be understating it;
+  \item every family-resolved coefficient falling within 0.2 of the pooled coefficient
+        would mean the pooled trend describes each family, and the family-resolved table
+        would carry no information beyond the pooled row;
+  \item the dipole association never changing sign across families and measures would
+        make the per-family breakdown a matter of magnitude only.
+\end{itemize}
+
+\subsection*{Expectation}
+
+The pooled association between the orbital gap and the hyper-Rayleigh amplitude,
+$\rho = -0.930$ over the library, holds within each family of ten.
+
+\subsection*{Finding}
+
+It does not. Within the families the same coefficient is $-0.370$ ($p = 0.293$),
+$-0.976$ ($p = \ee{1.47}{-6}$) and $-0.564$ ($p = 0.090$), a spread of 0.606 with no
+sign change. The dipole association does change sign: pooled it is $+0.560$ against the
+amplitude, and within the third family it is $-0.648$ ($p = 0.043$) against the
+amplitude while remaining $+0.794$ ($p = 0.006$) against the vector contraction.
+
+The ridge fit reproduces the documented diagnostics: leave-one-out MAE 0.52166
+$\log_{10}$ units, $Q^2$ 0.59888, predicted $R^2$ 0.59989, at $\alpha = 10$ on the six
+standardized descriptors. The first two principal components of the gap, dipole and
+optical descriptors account for 74.2 and 20.4 per cent of the variance.
+
+\section{Inputs and command}
+
+The study reads one processed table, \texttt{data/processed/\allowbreak
+master\_molecular\_descriptors.csv}, and takes its six ridge features from it:
+\texttt{Eg\_eV}, \texttt{mu\_D}, \texttt{alpha\_iso\_au}, \texttt{lambda\_max\_nm},
+\texttt{fmax} and \texttt{plane\_RMSD\_A}.
+
+\begin{invocation}
+python case_studies/08_exploratory_descriptor_diagnostics/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 08: exploratory descriptor diagnostics on the reference level
+
+molecules                              30
+families                               3
+scopes reported                        4: M1-M30, M1-M10, M11-M20, M21-M30
+
+ridge regression of log10(beta_vec) on six standardized descriptors
+  features                             Eg_eV, mu_D, alpha_iso_au, lambda_max_nm, fmax, plane_RMSD_A
+  penalty alpha                        10
+  leave-one-out MAE (log10 units)      0.52166
+  leave-one-out Q2                     0.59888
+  predicted R2                         0.59989
+
+principal components of gap, dipole and optical descriptors
+  variance explained (per cent)        74.2, 20.4
+
+rank association of each predictor with each response, pooled and per family
+  rows in the table                    96
+  p values adjusted for multiplicity   no
+
+  orbital gap against static HRS
+    M1-M30, pooled         (n = 30)   rho = -0.930, p = 1.05e-13
+    M1-M10                 (n = 10)   rho = -0.370, p = 2.93e-01
+    M11-M20                (n = 10)   rho = -0.976, p = 1.47e-06
+    M21-M30                (n = 10)   rho = -0.564, p = 8.97e-02
+    spread across families               0.606
+    families whose sign differs from the pooled one  0
+
+  permanent dipole against static vector
+    M1-M30, pooled         (n = 30)   rho = +0.762, p = 9.83e-07
+    M1-M10                 (n = 10)   rho = +0.815, p = 4.11e-03
+    M11-M20                (n = 10)   rho = +0.382, p = 2.76e-01
+    M21-M30                (n = 10)   rho = +0.794, p = 6.10e-03
+    spread across families               0.433
+    families whose sign differs from the pooled one  0
+
+  permanent dipole against static HRS
+    M1-M30, pooled         (n = 30)   rho = +0.560, p = 1.30e-03
+    M1-M10                 (n = 10)   rho = +0.547, p = 1.02e-01
+    M11-M20                (n = 10)   rho = +0.200, p = 5.80e-01
+    M21-M30                (n = 10)   rho = -0.648, p = 4.25e-02
+    spread across families               1.196
+    families whose sign differs from the pooled one  1
+\end{report}
+
+\section{Interpretation}
+
+The pooled gap-amplitude coefficient of $-0.930$ is the kind of number that invites a
+design rule, and the family-resolved measurement is the reason this repository does not
+state one. Within the first family of ten the same association is $-0.370$ with
+$p = 0.293$, which is indistinguishable from rank noise at this sample size; within the
+second it is $-0.976$. The pooled coefficient is therefore partly a between-family
+effect: the families differ in both their gaps and their amplitudes, and pooling them
+produces a trend that none of them individually exhibits with that strength.
+
+The dipole result is the sharper case because the sign changes. Across the $\pi$-bridge
+family the dipole tracks the vector contraction positively, $+0.794$, and the
+hyper-Rayleigh amplitude negatively, $-0.648$. The two reductions of the same tensor
+respond to the dipole in opposite directions within that family, which is consistent
+with the depolarization-ratio split that study 03 measures: a larger dipole moves weight
+into the part of the tensor the vector contraction samples and away from the octupolar
+part the amplitude is dominated by.
+
+A leave-one-out $Q^2$ of 0.599 and a mean absolute error of 0.52 $\log_{10}$ units place
+the ridge fit where the documentation places it. An error of half a log unit is a factor
+of 3.3 in the hyperpolarizability, which is larger than the factor of 1.78 that
+separates the levels of theory in study 04. The fit identifies which descriptors carry
+information; it is not an instrument for ranking an unseen molecule.
+
+Every $p$ value in the family-resolved table is unadjusted and the table has 96 rows, so
+no individual coefficient in it is a confirmatory result. The three families carry ten
+molecules each, which is below the size at which a monotone association can be separated
+from rank noise at useful power. The table is a map of where to look, and it is reported
+as one.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 3.2\,s \\
+  repeated run & 3.7\,s \\
+  \bottomrule
+\end{tabularx}
+
+Thirty leave-one-out fits of a six-feature ridge, plus 96 rank correlations.
+
+\subsection*{Reproducibility assessment}
+
+The ridge fit is deterministic: the leave-one-out split is exhaustive rather than
+sampled, and the solver is a closed-form ridge, so no seed is involved. The report
+rounds to five decimals, which is well inside the agreement of the linear-algebra
+backends the lock file permits.
+
+\end{document}

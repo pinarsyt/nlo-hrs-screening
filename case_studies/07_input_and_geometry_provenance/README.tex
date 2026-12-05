@@ -1,0 +1,191 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 07: provenance of the regenerated inputs and of the
+deposited geometries}}
+
+\begin{document}
+
+\studyheader{07}{Provenance of the regenerated inputs\\ and of the deposited geometries}{claims C10 and C11}
+
+The study rebuilds all 240 Gaussian inputs from the outputs they produced and compares
+each one against the deposited file in \texttt{inputs/gaussian/}, in memory, without
+writing into the input tree. It then reports the distinct routes the archive actually
+ran per stage, naming the molecules in every minority group, and measures the deposited
+geometry against two other frames of the same molecules.
+
+It validates claim C10 (the inputs are reconstructed from the archived outputs rather
+than retyped, with recorded deviations, and the SHG inputs carry the read-in fundamental
+frequency) and claim C11 (the deposited geometry is the structure the property jobs were
+run on, and the preceding plain optimization is a different structure).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+Every deposited Gaussian input is exactly what the parser reconstructs from the output
+that job produced, every route the archive ran is recorded in the manifest, and the
+deposited geometry is the structure the property jobs were started from rather than the
+output of the preceding plain optimization.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item any deposited input differs from the input rebuilt out of its own output;
+  \item any of the thirty SHG inputs lacks the read-in fundamental frequency;
+  \item no input records a dropped route keyword, which would mean the documented
+        deviation is not in the manifest;
+  \item a route found in the archive is absent from
+        \texttt{data/raw/file\_manifest.csv}, which would make the manifest an
+        incomplete record of what ran;
+  \item the deposited geometry and the geometry echoed by the property job differ in
+        global plane RMSD by as much as the printed coordinate precision of
+        $10^{-5}$ angstrom, which would mean the shape descriptors describe a different
+        structure from the response;
+  \item the plain optimization stage and the deposited geometry differ by 0.2 angstrom
+        or less in global plane RMSD, in which case the two stages would be
+        interchangeable and the choice of stage would not need recording.
+\end{itemize}
+
+\subsection*{Expectation}
+
+All 240 inputs match; the only route deviations are the dropped connectivity keyword
+and M22's own optimization route.
+
+\subsection*{Finding}
+
+All 240 deposited inputs are byte-identical to the reconstruction. 29 inputs record the
+dropped \texttt{geom=connectivity} keyword and all 30 SHG inputs carry
+0.0428226997\,a.u.
+
+The expectation about the routes was wrong. The archive ran eleven distinct routes, all
+eleven recorded in the manifest, and the deviations are not confined to M22. The
+optimization stage ran two routes, 29 molecules on the plain \texttt{opt} route and M22
+on its own. The frequency stage ran four: 26 molecules at
+\texttt{Opt=(Tight,MaxCycle=200)} with \texttt{SCF=(Tight,XQC)}, M12 at the same
+convergence with \texttt{SCF=QC}, M22 at \texttt{Opt=(VeryTight,CalcFC,...)}, and M25
+and M28 at \texttt{Opt=(MaxCycle=500)}, which is Gaussian's default convergence
+criterion rather than the tight one. The six static, TD-DFT and SHG levels each ran a
+single route for all thirty molecules.
+
+The deposited geometry agrees with the geometry echoed by the property job to
+\ee{1.50}{-6} angstrom in global plane RMSD. The plain optimization stage differs from
+it by 0.2333 angstrom at most, for M30, with a median difference of 0.1055 angstrom.
+
+\section{Inputs and command}
+
+The study reads the 240 outputs under \texttt{data/raw/}, the 240 deposited inputs under
+\texttt{inputs/gaussian/}, the route column of \texttt{data/raw/file\_manifest.csv}, and
+the deposited structures under \texttt{inputs/geometries/optimized\_xyz/}. Each input is
+rendered in memory; nothing is written into \texttt{inputs/}.
+
+\begin{invocation}
+python case_studies/07_input_and_geometry_provenance/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 07: provenance of the regenerated inputs and of the deposited geometries
+
+inputs rebuilt from their own output    240
+inputs differing from the deposited one 0
+inputs with a dropped route keyword     29 (geom=connectivity)
+SHG inputs carrying the read-in frequency 30 (0.0428226997 a.u.)
+
+distinct routes per archived stage and level, with the minority groups named
+  dynamic_shg/1064nm/CAM-B3LYP_6-31+G(d,p)   1
+  frequency/B3PW91_6-31G(d,p)                4
+     2 molecule(s): M25, M28
+       #p B3PW91/6-31G(d,p) Opt=(MaxCycle=500) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+     1 molecule(s): M12
+       #p B3PW91/6-31G(d,p) Opt=(Tight,MaxCycle=200) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+     1 molecule(s): M22
+       #p B3PW91/6-31G(d,p) Opt=(VeryTight,CalcFC,MaxCycles=512,MaxStep=5) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+  optimization/B3PW91_6-31G(d,p)             2
+     1 molecule(s): M22
+       #p B3PW91/6-31G(d,p) Opt=(VeryTight,CalcFC,MaxCycles=512,MaxStep=5) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+  static/B3PW91_6-31G(d,p)                   1
+  static/CAM-B3LYP_6-31+G(d,p)               1
+  static/CAM-B3LYP_6-31G(d,p)                1
+  static/M06-2X_6-31G(d,p)                   1
+  td_dft/CAM-B3LYP_6-31+G(d,p)               1
+
+distinct routes in the archive          11
+of those recorded in file_manifest.csv  11
+
+global plane RMSD of the deposited geometry against two other frames (angstrom)
+  echoed input geometry of the property job, largest difference 1.50e-06
+  plain optimization stage, largest difference                 0.2333 (M30)
+  plain optimization stage, median difference                  0.1055
+\end{report}
+
+\section{Interpretation}
+
+The reconstruction result is unqualified: every deposited input is what the parser
+recovers from the output that job produced, so the input tree is a derived artefact with
+the same provenance as the processed tables rather than a hand-transcribed record that
+could drift from them.
+
+The route census contradicted its expectation and changes a documented statement. The
+frequency stage is described in the README and in \texttt{inputs/README.md} as a tight
+re-optimization before the Hessian, and that is what 28 of the 30 molecules ran, M22 at
+a tighter criterion than the rest. M25 and M28 ran the default criterion. M25 is the
+molecule with the largest vector contraction in the library, so this is not a corner of
+the archive that goes unread: the shape descriptors of the leading vector candidate come
+from a structure converged to Gaussian's default rather than its tight threshold. The
+measured consequence is bounded by the second geometry result below, and the
+documentation has been narrowed to state the per-molecule position with the manifest as
+the authoritative record.
+
+The two geometry measurements answer different questions. The agreement to
+\ee{1.5}{-6} angstrom between the deposited geometry and the geometry the property job
+echoed is what licenses correlating a shape descriptor against a response: they describe
+the same structure to the precision the coordinates were printed at. The 0.2333 angstrom
+difference against the plain optimization stage is what makes the choice of stage
+consequential rather than a matter of taste; a global plane RMSD is a descriptor whose
+whole range over this library is a fraction of an angstrom, so a 0.23 angstrom
+difference would relabel molecules as planar or non-planar.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 2.9\,s \\
+  repeated run & 10.9\,s \\
+  \bottomrule
+\end{tabularx}
+
+The study reads the whole archive twice over, 240 outputs for the input comparison and
+90 more for the geometry comparison, so a cold file cache dominates the variation.
+
+\subsection*{Reproducibility assessment}
+
+Deterministic. The comparison is between committed files, and the geometry descriptors
+are orientation independent, so the reported differences do not depend on the frame the
+coordinates were printed in.
+
+\end{document}

@@ -1,0 +1,168 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 02: hyper-Rayleigh averaging by independent routes}}
+
+\begin{document}
+
+\studyheader{02}{Hyper-Rayleigh averaging by independent routes}{claims C4, C5 and C12}
+
+The study re-derives the hyper-Rayleigh amplitude and the depolarization ratio of all
+150 reconstructed tensors (four static levels of theory plus the 1064\,nm response, 30
+molecules each) by routes that share no code beyond the tensor: the closed-form
+contraction with the isotropic fourth- and sixth-rank averages of the polarization
+direction, and a product quadrature over the sphere. It then checks the reconstruction
+against the frame it was printed in and against a quantity Gaussian computed itself,
+and finally runs the same contraction on three tensors whose averages are known
+analytically.
+
+It validates claim C4 (the HRS observables are built from the full Cartesian tensor and
+agree across independent routes) and claim C5 (full Kleinman symmetry is not imposed on
+the frequency-dependent tensor).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+The hyper-Rayleigh amplitude and the depolarization ratio reported in the processed
+tables are correct reductions of the printed Cartesian tensor, and the
+frequency-dependent tensor keeps the asymmetry the calculation produced instead of
+being forced into the Kleinman limit.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item the closed form and the product quadrature disagree by more than $10^{-12}$
+        relative on any of the 150 blocks, which would mean the analytic contraction is
+        wrong;
+  \item the tensor printed in the input orientation and the tensor printed in the
+        dipole orientation give amplitudes or ratios differing by more than $10^{-4}$
+        relative, which would mean the component labels were read in the wrong frame;
+  \item the vector Gaussian prints in the same block is not recovered from the
+        component rows to $10^{-4}$ of the largest component, which would mean the
+        label-to-index mapping is wrong;
+  \item a static tensor departs from full permutation symmetry, or a 1064\,nm tensor
+        does not;
+  \item the contraction misses the depolarization ratio of the one-dimensional rod (5),
+        the purely dipolar tensor (9) or the planar octupolar tensor ($3/2$).
+\end{itemize}
+
+\subsection*{Expectation}
+
+The two numerical routes agree to round-off, the two printed frames agree to the
+precision of the printed components, and the frequency-dependent tensors are measurably
+not Kleinman symmetric.
+
+\subsection*{Finding}
+
+All 150 blocks pass all three checks. Closed form against quadrature: largest relative
+difference below $10^{-12}$ (round-off; \ee{1.6}{-15} with the pinned NumPy). Input
+against dipole orientation: \ee{4.596}{-6}. Printed vector against reconstruction:
+\ee{2.179}{-5}. The static tensors are symmetric to round-off (below $10^{-12}$ of
+their norm). The 1064\,nm tensors depart from full permutation symmetry by between
+\ee{2.863}{-5} and \ee{2.088}{-2} of the tensor norm, with a median of \ee{1.655}{-3}.
+The three analytic limits are reproduced to $10^{-12}$.
+
+\section{Inputs and command}
+
+The study reads the response blocks of the 150 archived outputs that carry one, the
+four static levels of theory and the 1064\,nm SHG level at 30 molecules each, under
+\texttt{data/raw/}. The three analytic limits are constructed in the study itself and
+read nothing from the archive.
+
+\begin{invocation}
+python case_studies/02_hyper_rayleigh_averaging_routes/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 02: hyper-Rayleigh averaging by independent routes
+
+molecule and response blocks checked   150 (expected 150)
+blocks passing all three checks        150/150
+
+largest relative difference over all blocks
+  closed form vs product quadrature    < 1e-12
+  input vs dipole orientation          4.596e-06
+  printed vector vs reconstruction     2.179e-05
+
+departure from full permutation (Kleinman) symmetry, relative to the tensor norm
+  static blocks, largest               < 1e-12
+  1064 nm blocks, smallest             2.863e-05
+  1064 nm blocks, median               1.655e-03
+  1064 nm blocks, largest              2.088e-02 (2.09 per cent)
+
+analytic limits of the same contraction
+  one-dimensional rod    DR = 5.000000 (exact 5.000000)
+                         beta_HRS = 2.898275 (exact 2.898275)
+  purely dipolar         DR = 9.000000 (exact 9.000000)
+  planar octupolar       DR = 1.500000 (exact 1.500000)
+                         beta_HRS = 6.789347 (exact 6.789347)
+\end{report}
+
+\section{Interpretation}
+
+The three checks fail in different ways, which is why all three are run. Agreement
+between the closed form and the quadrature is at the level of double-precision
+round-off, \ee{1.6}{-15}, and tests the contraction; it cannot detect an error shared by
+both routes, because both consume the same reconstructed tensor. The orientation check
+tests the reconstruction: the amplitude and the ratio are rotational invariants, so the
+tensors built from the input-orientation rows and from the dipole-orientation rows must
+agree, and they do to \ee{4.6}{-6}, which is the floor set by the six-figure precision
+of the printed components rather than by the arithmetic. The printed-vector check tests
+the label-to-index mapping against a number Gaussian computed independently, and its
+residual, \ee{2.2}{-5} of the largest component, is larger than the other two because
+that vector is a sum of nine printed six-figure numbers whose leading terms frequently
+cancel. The analytic limits are the only absolute anchor among the four, since they do
+not involve the archive at all.
+
+The Kleinman measurement sets the cost of the approximation this analysis declines to
+make. The departure of the 1064\,nm tensors from full permutation symmetry reaches 2.09
+per cent of the tensor norm, with a median of 0.17 per cent. Imposing Kleinman symmetry
+on a tensor whose asymmetry is two per cent of its own norm would discard a real part
+of the frequency-dependent response for the molecules where the dispersion is largest,
+which are the molecules a screening study is most interested in.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 0.8\,s \\
+  repeated run & 1.0\,s \\
+  \bottomrule
+\end{tabularx}
+
+The study reads 150 of the 240 outputs, 123\,MB.
+
+\subsection*{Reproducibility assessment}
+
+The two averaging routes agree to \ee{1.6}{-15} relative, which is round-off rather than
+method error, so the printed values at the precision of the report are stable across
+BLAS implementations. The report rounds to three or four significant digits for this
+reason; a byte-exact comparison at full precision would not be portable.
+
+\end{document}

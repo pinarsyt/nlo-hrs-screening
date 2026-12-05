@@ -1,0 +1,153 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 01: parse of the deposited Gaussian archive}}
+
+\begin{document}
+
+\studyheader{01}{Parse of the deposited Gaussian archive}{claims C1, C2 and C3}
+
+The study reads every one of the 240 Gaussian outputs under \texttt{data/raw/}, checks
+that each terminated normally and carries the section the pipeline reads from it, and
+reports the harmonic-frequency census of the library. It validates claim C1 (every
+derived value comes from the deposited outputs, read on every run), claim C2 (all 240
+outputs are complete and no molecule sits at a saddle point) and claim C3 (the archive
+is 30 molecules across eight stage-and-level combinations).
+
+It is also the scale case for this deliverable: the 240 files are 210.8\,MB in total,
+the largest single output is 17.3\,MB, and the run is the full archive rather than a
+sample.
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+Every number in the repository is parsed from the deposited Gaussian outputs on each
+run, and the archive supports that: all 240 outputs terminate normally, each carries
+the section its stage is read for, and no molecule in the library has an imaginary
+harmonic mode.
+
+\subsection*{Falsification condition}
+
+The claim is false if any of the following holds, and \texttt{run.py} asserts each one:
+
+\begin{itemize}
+  \item fewer or more than 240 outputs are found where the level records say they are;
+  \item any output lacks \texttt{Normal termination of Gaussian}, or carries
+        \texttt{Error termination};
+  \item any output is missing the section its stage is read for, so the parser raises
+        instead of returning a value;
+  \item any molecule has a negative harmonic frequency, which would place it at a
+        saddle point rather than a minimum, making its response a response of the wrong
+        structure.
+\end{itemize}
+
+\subsection*{Expectation}
+
+All 240 outputs parse and terminate normally; no imaginary modes.
+
+\subsection*{Finding}
+
+240 of 240 outputs terminate normally and carry their section. The library has no
+imaginary mode; the lowest harmonic frequency over the 30 molecules is
+0.43\,\cmone\ and the highest is 3865.76\,\cmone.
+
+\section{Inputs and command}
+
+The study reads the deposited archive under \texttt{data/raw/}, which holds the 240
+Gaussian outputs of the eight stage-and-level combinations, indexed by
+\texttt{data/raw/file\_manifest.csv}. It writes nothing except its own report.
+
+\begin{invocation}
+python case_studies/01_raw_output_parse_and_termination/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 01: parse of the deposited Gaussian archive
+
+outputs expected                 240
+outputs read                     240
+archive size (MB)                210.8
+largest output (MB)              17.3
+
+outputs per stage and level of theory
+  dynamic_shg  CAM-B3LYP_6-31plusGdp  30
+  frequency    B3PW91_6-31Gdp         30
+  optimization B3PW91_6-31Gdp         30
+  static       B3PW91_6-31Gdp         30
+  static       CAM-B3LYP_6-31Gdp      30
+  static       CAM-B3LYP_6-31plusGdp  30
+  static       M06-2X_6-31Gdp         30
+  td_dft       CAM-B3LYP_6-31plusGdp  30
+
+normal termination               240/240
+required section present         240/240
+outputs passing both checks      240/240
+
+molecules with an imaginary mode  0/30
+imaginary modes in the library    0
+lowest harmonic mode (cm-1)       0.43
+highest harmonic mode (cm-1)      3865.76
+\end{report}
+
+\section{Interpretation}
+
+The parse is a precondition for everything else in the repository rather than a result
+in itself. Its value is that it fails loudly: the parsers raise on a missing section
+instead of returning a default, so a truncated or failed job cannot pass a silent
+value into a descriptor table. Running the study on the whole archive, not a sample,
+is what makes the absence of such a value a measurement rather than an assumption.
+
+The frequency census matters for the same reason. A negative harmonic mode would mean
+the geometry used for the polarizability, TD-DFT and SHG jobs is a saddle point, and
+the response computed on it would not be the response of a stable structure. The
+smallest mode in the library, 0.43\,\cmone\ for one molecule, is small enough that it
+is worth naming: it is positive, so the structure is a minimum, but a mode that low
+describes a nearly free internal rotation, and the single-structure treatment of that
+molecule carries more conformational uncertainty than the rest of the library.
+
+The archive size is the practical limit of this deliverable's reproduction route. The
+210.8\,MB of deposited output is what allows a fresh clone to re-derive every table
+without a separate download, and reading it is 3.6\,s of the 48\,s full workflow.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 3.6\,s \\
+  repeated run & 3.8\,s \\
+  \bottomrule
+\end{tabularx}
+
+The step reads 210.8\,MB from disk, so a cold file cache dominates the variation.
+
+\subsection*{Reproducibility assessment}
+
+Deterministic. The study reads the committed archive and performs no arithmetic that
+depends on library version or floating-point summation order, so the report is
+byte-identical on any platform that can read the repository.
+
+\end{document}

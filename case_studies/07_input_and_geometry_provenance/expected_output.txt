@@ -1,0 +1,32 @@
+Study 07: provenance of the regenerated inputs and of the deposited geometries
+
+inputs rebuilt from their own output    240
+inputs differing from the deposited one 0
+inputs with a dropped route keyword     29 (geom=connectivity)
+SHG inputs carrying the read-in frequency 30 (0.0428226997 a.u.)
+
+distinct routes per archived stage and level, with the minority groups named
+  dynamic_shg/1064nm/CAM-B3LYP_6-31+G(d,p)   1
+  frequency/B3PW91_6-31G(d,p)                4
+     2 molecule(s): M25, M28
+       #p B3PW91/6-31G(d,p) Opt=(MaxCycle=500) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+     1 molecule(s): M12
+       #p B3PW91/6-31G(d,p) Opt=(Tight,MaxCycle=200) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+     1 molecule(s): M22
+       #p B3PW91/6-31G(d,p) Opt=(VeryTight,CalcFC,MaxCycles=512,MaxStep=5) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+  optimization/B3PW91_6-31G(d,p)             2
+     1 molecule(s): M22
+       #p B3PW91/6-31G(d,p) Opt=(VeryTight,CalcFC,MaxCycles=512,MaxStep=5) Freq Int=UltraFine SCF=(QC,MaxCycle=512) NoSymm
+  static/B3PW91_6-31G(d,p)                   1
+  static/CAM-B3LYP_6-31+G(d,p)               1
+  static/CAM-B3LYP_6-31G(d,p)                1
+  static/M06-2X_6-31G(d,p)                   1
+  td_dft/CAM-B3LYP_6-31+G(d,p)               1
+
+distinct routes in the archive          11
+of those recorded in file_manifest.csv  11
+
+global plane RMSD of the deposited geometry against two other frames (angstrom)
+  echoed input geometry of the property job, largest difference 1.50e-06
+  plain optimization stage, largest difference                 0.2333 (M30)
+  plain optimization stage, median difference                  0.1055

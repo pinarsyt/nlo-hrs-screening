@@ -1,0 +1,101 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Shared layout for the eight case-study reports. Each study's README.tex declares its
+% own document class and then inputs this file, so the eight reports share one page
+% geometry, one set of notation macros and one deterministic output configuration.
+%
+% The three primitive settings below drop the two sources of run-to-run variation from
+% a pdfTeX or LuaTeX PDF: the creation and modification dates, and the random trailer
+% identifier. With SOURCE_DATE_EPOCH set in the environment, two compilations of an
+% unchanged source produce byte-identical files.
+\ifdefined\pdfvariable
+  \pdfvariable suppressoptionalinfo 511\relax
+  \pdfvariable trailerid{}
+\else
+  \ifdefined\pdfinfoomitdate \pdfinfoomitdate=1 \fi
+  \ifdefined\pdftrailerid \pdftrailerid{} \fi
+  \ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=-1 \fi
+\fi
+
+% The reports are English and need no system font, so they build under either engine.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+% Paths in typewriter type carry no hyphenation points. Allow a break after each
+% escaped low line (\_), plus some extra stretch, so long paths wrap at the margin.
+\setlength{\emergencystretch}{3em}
+\let\plainunderscore\_
+\renewcommand{\_}{\plainunderscore\discretionary{}{}{}}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.4em}
+
+% The committed report is a byte-exact artefact, so it is reproduced as it stands.
+% Lines longer than the text block wrap rather than overflow it.
+\lstdefinestyle{studyreport}{%
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakautoindent=false,
+  breakindent=2em,
+  showstringspaces=false,
+  upquote=true,
+  frame=single,
+  framesep=7pt,
+  xleftmargin=0pt,
+  aboveskip=10pt,
+  belowskip=6pt,
+}
+\lstnewenvironment{report}{\lstset{style=studyreport}}{}
+
+\lstdefinestyle{studycommand}{%
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakautoindent=false,
+  breakindent=2em,
+  showstringspaces=false,
+  upquote=true,
+  xleftmargin=1.4em,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\lstnewenvironment{invocation}{\lstset{style=studycommand}}{}
+
+% Notation shared by the reports.
+\newcommand{\fvec}{\ensuremath{F_{\mathrm{vec}}}}
+\newcommand{\fhrs}{\ensuremath{F_{\mathrm{HRS}}}}
+\newcommand{\cmone}{\ensuremath{\mathrm{cm}^{-1}}}
+\newcommand{\ee}[2]{\ensuremath{#1\times10^{#2}}}
+
+% Heading of a study report: number, title, and the claims the study validates.
+\newcommand{\studyheader}[3]{%
+  \begin{center}
+    {\normalsize\scshape Case study #1}\\[4pt]
+    {\LARGE\bfseries #2}\\[9pt]
+    {\small Validates #3}
+  \end{center}
+  \vspace{2pt}\hrule\vspace{14pt}
+}

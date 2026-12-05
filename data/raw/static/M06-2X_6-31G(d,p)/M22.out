@@ -1,0 +1,1431 @@
+SLURM_NODELIST orfoz312
+NUMBER OF TASKS 1
+NUMBER OF CORES=56
+ Entering Gaussian System, Link 0=/arf/sw/apps/gaussian/avx2/g16/g16
+ Initial command:
+ /arf/sw/apps/gaussian/avx2/g16/l1.exe "/tmp/6334973/Gau-217500.inp" -scrdir="/tmp/6334973/"
+ Entering Link 1 = /arf/sw/apps/gaussian/avx2/g16/l1.exe PID=    217501.
+  
+ Copyright (c) 1988-2021, Gaussian, Inc.  All Rights Reserved.
+  
+ This is part of the Gaussian(R) 16 program.  It is based on
+ the Gaussian(R) 09 system (copyright 2009, Gaussian, Inc.),
+ the Gaussian(R) 03 system (copyright 2003, Gaussian, Inc.),
+ the Gaussian(R) 98 system (copyright 1998, Gaussian, Inc.),
+ the Gaussian(R) 94 system (copyright 1995, Gaussian, Inc.),
+ the Gaussian 92(TM) system (copyright 1992, Gaussian, Inc.),
+ the Gaussian 90(TM) system (copyright 1990, Gaussian, Inc.),
+ the Gaussian 88(TM) system (copyright 1988, Gaussian, Inc.),
+ the Gaussian 86(TM) system (copyright 1986, Carnegie Mellon
+ University), and the Gaussian 82(TM) system (copyright 1983,
+ Carnegie Mellon University). Gaussian is a federally registered
+ trademark of Gaussian, Inc.
+  
+ This software contains proprietary and confidential information,
+ including trade secrets, belonging to Gaussian, Inc.
+  
+ This software is provided under written license and may be
+ used, copied, transmitted, or stored only in accord with that
+ written license.
+  
+ The following legend is applicable only to US Government
+ contracts under FAR:
+  
+                    RESTRICTED RIGHTS LEGEND
+  
+ Use, reproduction and disclosure by the US Government is
+ subject to restrictions as set forth in subparagraphs (a)
+ and (c) of the Commercial Computer Software - Restricted
+ Rights clause in FAR 52.227-19.
+  
+ Gaussian, Inc.
+ 340 Quinnipiac St., Bldg. 40, Wallingford CT 06492
+  
+  
+ ---------------------------------------------------------------
+ Warning -- This program may not be used in any manner that
+ competes with the business of Gaussian, Inc. or will provide
+ assistance to any competitor of Gaussian, Inc.  The licensee
+ of this program is prohibited from giving any competitor of
+ Gaussian, Inc. access to this program.  By using this program,
+ the user acknowledges that Gaussian, Inc. is engaged in the
+ business of creating and licensing software in the field of
+ computational chemistry and represents and warrants to the
+ licensee that it is not a competitor of Gaussian, Inc. and that
+ it will not use this program in any manner prohibited above.
+ ---------------------------------------------------------------
+  
+
+ Cite this work as:
+ Gaussian 16, Revision C.02,
+ M. J. Frisch, G. W. Trucks, H. B. Schlegel, G. E. Scuseria, 
+ M. A. Robb, J. R. Cheeseman, G. Scalmani, V. Barone, 
+ G. A. Petersson, H. Nakatsuji, X. Li, M. Caricato, A. V. Marenich, 
+ J. Bloino, B. G. Janesko, R. Gomperts, B. Mennucci, H. P. Hratchian, 
+ J. V. Ortiz, A. F. Izmaylov, J. L. Sonnenberg, D. Williams-Young, 
+ F. Ding, F. Lipparini, F. Egidi, J. Goings, B. Peng, A. Petrone, 
+ T. Henderson, D. Ranasinghe, V. G. Zakrzewski, J. Gao, N. Rega, 
+ G. Zheng, W. Liang, M. Hada, M. Ehara, K. Toyota, R. Fukuda, 
+ J. Hasegawa, M. Ishida, T. Nakajima, Y. Honda, O. Kitao, H. Nakai, 
+ T. Vreven, K. Throssell, J. A. Montgomery, Jr., J. E. Peralta, 
+ F. Ogliaro, M. J. Bearpark, J. J. Heyd, E. N. Brothers, K. N. Kudin, 
+ V. N. Staroverov, T. A. Keith, R. Kobayashi, J. Normand, 
+ K. Raghavachari, A. P. Rendell, J. C. Burant, S. S. Iyengar, 
+ J. Tomasi, M. Cossi, J. M. Millam, M. Klene, C. Adamo, R. Cammi, 
+ J. W. Ochterski, R. L. Martin, K. Morokuma, O. Farkas, 
+ J. B. Foresman, and D. J. Fox, Gaussian, Inc., Wallingford CT, 2019.
+ 
+ ******************************************
+ Gaussian 16:  ES64L-G16RevC.02  7-Dec-2021
+                 8-Sep-2026 
+ ******************************************
+ %chk=M22_M062X_static.chk
+ %nprocshared=56
+ Will use up to   56 processors via shared memory.
+ %mem=80GB
+ ----------------------------------------------------------------------
+ #p M062X/6-31G(d,p) Polar Int=UltraFine SCF=(Tight,XQC,MaxCycle=512) N
+ oSymm
+ ----------------------------------------------------------------------
+ 1/38=1,172=1/1;
+ 2/12=2,15=1,17=6,18=5,40=1/2;
+ 3/5=1,6=6,7=101,11=2,25=1,30=1,74=-55,75=-5/1,2,3;
+ 4//1;
+ 5/5=2,7=512,8=3,13=1,32=2,38=5,98=1/2,8;
+ 8/6=4,10=90,11=11/1;
+ 10/6=1,13=10,31=1/2;
+ 6/7=2,8=2,9=2,10=2,28=1/1;
+ 99/5=1,9=1/99;
+ Leave Link    1 at Tue Sep  8 05:48:00 2026, MaxMem= 10737418240 cpu:               0.5 elap:               0.0
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l101.exe)
+ -------------------------------------------------------------------
+ M22 static first hyperpolarizability - M06-2X functional validation
+ -------------------------------------------------------------------
+ Symbolic Z-matrix:
+ Charge =  0 Multiplicity = 1
+ C                    -0.26742  -1.39982   0.04705 
+ C                    -1.32075  -0.45371   0.0441 
+ C                    -1.08036   0.93332   0.02734 
+ C                     0.26559   1.37237   0.01036 
+ C                     1.34658   0.47051   0.01028 
+ C                     1.05397  -0.91463   0.02964 
+ C                    -0.31832  -2.82529   0.06089 
+ H                    -1.24207  -3.39355   0.062 
+ C                    -2.28952   1.69014   0.0254 
+ C                     2.60659   1.13898  -0.00544 
+ H                     3.56055   0.62317   0.00535 
+ C                     0.91815  -3.41718   0.05554 
+ C                    -3.4202    0.9152    0.04054 
+ C                     2.50094   2.50569  -0.01777 
+ S                    -3.0237   -0.7969    0.06703 
+ S                     2.20291  -2.2178    0.04101 
+ S                     0.81985   3.01872  -0.01884 
+ C                     1.23845  -4.82524   0.06086 
+ C                     2.45994  -5.41741  -0.11357 
+ H                     3.36976  -4.85493  -0.2935 
+ C                     3.56041   3.48685  -0.02939 
+ C                     3.4626    4.84226   0.13302 
+ C                     4.71763   5.52312   0.07176 
+ H                     2.52034   5.35074   0.30664 
+ C                    -4.7999    1.34153   0.038 
+ C                    -5.92306   0.57675  -0.12536 
+ H                    -5.89023  -0.495    -0.28912 
+ C                    -7.14116   1.32273  -0.07946 
+ C                    -8.45472   0.85607  -0.21405 
+ C                    -6.90237   2.71509   0.12691 
+ C                    -9.48691   1.78064  -0.1377 
+ H                    -8.65006  -0.19979  -0.37312 
+ C                    -7.929     3.63964   0.20297 
+ H                    -7.73414   4.69589   0.36022 
+ C                     1.10072  -7.33194   0.17314 
+ C                     0.81404  -8.68247   0.26466 
+ C                     2.42321  -6.84484  -0.05499 
+ C                     1.87512  -9.59104   0.12539 
+ H                    -0.19604  -9.0401    0.43849 
+ C                     3.48204  -7.7506   -0.1957 
+ H                     4.49203  -7.39359  -0.37115 
+ C                     5.80089   4.61895  -0.14573 
+ C                     7.11429   5.04449  -0.23731 
+ C                     4.97298   6.894     0.20155 
+ C                     7.37094   6.4187   -0.109 
+ H                     7.92916   4.34667  -0.40289 
+ H                     4.15871   7.59204   0.36897 
+ C                     6.2892    7.32435   0.10974 
+ C                     8.62641   7.09227  -0.16661 
+ C                     8.52346   8.45024  -0.00083 
+ H                     9.5776    6.59774  -0.3247 
+ C                    -9.24612   3.17243   0.07 
+ C                    -11.58097   3.1516   -0.05349 
+ C                     3.19812  -9.10598  -0.10397 
+ C                     1.83194  -11.01522   0.18074 
+ C                     3.05825  -11.60411   0.0032 
+ H                     0.92976  -11.59247   0.34563 
+ C                    -10.45822   3.92227   0.11274 
+ H                    -10.50753   4.99464   0.26079 
+ S                    -11.19533   1.44394  -0.27343 
+ S                    -5.18951   3.0447    0.26812 
+ S                     5.22707   2.97103  -0.27788 
+ S                     6.85479   8.97189   0.23713 
+ S                    -0.03892  -6.01182   0.31777 
+ S                     4.34165  -10.41872  -0.2437 
+ H                    -2.32002   2.77396  -0.00002 
+ C                     11.58516   11.10854  -0.02519 
+ C                    -15.41518   4.47062  -0.06642 
+ C                     3.83172  -15.58441   0.01319 
+ O                     12.73553   10.7614  -0.18732 
+ O                     2.95776  -16.40786   0.18131 
+ O                    -15.69177   5.64162   0.08326 
+ O                     5.12796  -15.89795  -0.18451 
+ H                     5.17096  -16.86739  -0.15877 
+ O                     11.20871   12.38971   0.16059 
+ H                     12.0271   12.91103   0.13255 
+ O                    -16.33444   3.50155  -0.24947 
+ H                    -17.19564   3.94911  -0.2312 
+ C                    -12.91404   3.58668  -0.06126 
+ C                     3.34746  -12.97626   0.00308 
+ C                     9.56765   9.38623  -0.00582 
+ C                     10.46162   10.21094  -0.0074 
+ C                    -14.07555   3.94745  -0.07061 
+ C                     3.6153   -14.16268   0.00006 
+ 
+ ITRead=  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+ ITRead=  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+ ITRead=  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+ ITRead=  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+ ITRead=  0  0  0  0
+ MicOpt= -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+ MicOpt= -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+ MicOpt= -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+ MicOpt= -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+ MicOpt= -1 -1 -1 -1
+ NAtoms=     84 NQM=       84 NQMF=       0 NMMI=      0 NMMIF=      0
+                NMic=       0 NMicF=      0.
+                    Isotopes and Nuclear Properties:
+ (Nuclear quadrupole moments (NQMom) in fm**2, nuclear magnetic moments (NMagM)
+  in nuclear magnetons)
+
+  Atom         1           2           3           4           5           6           7           8           9          10
+ IAtWgt=          12          12          12          12          12          12          12           1          12          12
+ AtmWgt=  12.0000000  12.0000000  12.0000000  12.0000000  12.0000000  12.0000000  12.0000000   1.0078250  12.0000000  12.0000000
+ NucSpn=           0           0           0           0           0           0           0           1           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460   0.0000000   0.0000000
+ AtZNuc=   6.0000000   6.0000000   6.0000000   6.0000000   6.0000000   6.0000000   6.0000000   1.0000000   6.0000000   6.0000000
+
+  Atom        11          12          13          14          15          16          17          18          19          20
+ IAtWgt=           1          12          12          12          32          32          32          12          12           1
+ AtmWgt=   1.0078250  12.0000000  12.0000000  12.0000000  31.9720718  31.9720718  31.9720718  12.0000000  12.0000000   1.0078250
+ NucSpn=           1           0           0           0           0           0           0           0           0           1
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    2.7928460   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460
+ AtZNuc=   1.0000000   6.0000000   6.0000000   6.0000000  16.0000000  16.0000000  16.0000000   6.0000000   6.0000000   1.0000000
+
+  Atom        21          22          23          24          25          26          27          28          29          30
+ IAtWgt=          12          12          12           1          12          12           1          12          12          12
+ AtmWgt=  12.0000000  12.0000000  12.0000000   1.0078250  12.0000000  12.0000000   1.0078250  12.0000000  12.0000000  12.0000000
+ NucSpn=           0           0           0           1           0           0           1           0           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   2.7928460   0.0000000   0.0000000   2.7928460   0.0000000   0.0000000   0.0000000
+ AtZNuc=   6.0000000   6.0000000   6.0000000   1.0000000   6.0000000   6.0000000   1.0000000   6.0000000   6.0000000   6.0000000
+
+  Atom        31          32          33          34          35          36          37          38          39          40
+ IAtWgt=          12           1          12           1          12          12          12          12           1          12
+ AtmWgt=  12.0000000   1.0078250  12.0000000   1.0078250  12.0000000  12.0000000  12.0000000  12.0000000   1.0078250  12.0000000
+ NucSpn=           0           1           0           1           0           0           0           0           1           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   2.7928460   0.0000000   2.7928460   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460   0.0000000
+ AtZNuc=   6.0000000   1.0000000   6.0000000   1.0000000   6.0000000   6.0000000   6.0000000   6.0000000   1.0000000   6.0000000
+
+  Atom        41          42          43          44          45          46          47          48          49          50
+ IAtWgt=           1          12          12          12          12           1           1          12          12          12
+ AtmWgt=   1.0078250  12.0000000  12.0000000  12.0000000  12.0000000   1.0078250   1.0078250  12.0000000  12.0000000  12.0000000
+ NucSpn=           1           0           0           0           0           1           1           0           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    2.7928460   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460   2.7928460   0.0000000   0.0000000   0.0000000
+ AtZNuc=   1.0000000   6.0000000   6.0000000   6.0000000   6.0000000   1.0000000   1.0000000   6.0000000   6.0000000   6.0000000
+
+  Atom        51          52          53          54          55          56          57          58          59          60
+ IAtWgt=           1          12          12          12          12          12           1          12           1          32
+ AtmWgt=   1.0078250  12.0000000  12.0000000  12.0000000  12.0000000  12.0000000   1.0078250  12.0000000   1.0078250  31.9720718
+ NucSpn=           1           0           0           0           0           0           1           0           1           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    2.7928460   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460   0.0000000   2.7928460   0.0000000
+ AtZNuc=   1.0000000   6.0000000   6.0000000   6.0000000   6.0000000   6.0000000   1.0000000   6.0000000   1.0000000  16.0000000
+
+  Atom        61          62          63          64          65          66          67          68          69          70
+ IAtWgt=          32          32          32          32          32           1          12          12          12          16
+ AtmWgt=  31.9720718  31.9720718  31.9720718  31.9720718  31.9720718   1.0078250  12.0000000  12.0000000  12.0000000  15.9949146
+ NucSpn=           0           0           0           0           0           1           0           0           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   2.7928460   0.0000000   0.0000000   0.0000000   0.0000000
+ AtZNuc=  16.0000000  16.0000000  16.0000000  16.0000000  16.0000000   1.0000000   6.0000000   6.0000000   6.0000000   8.0000000
+
+  Atom        71          72          73          74          75          76          77          78          79          80
+ IAtWgt=          16          16          16           1          16           1          16           1          12          12
+ AtmWgt=  15.9949146  15.9949146  15.9949146   1.0078250  15.9949146   1.0078250  15.9949146   1.0078250  12.0000000  12.0000000
+ NucSpn=           0           0           0           1           0           1           0           1           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   2.7928460   0.0000000   2.7928460   0.0000000   2.7928460   0.0000000   0.0000000
+ AtZNuc=   8.0000000   8.0000000   8.0000000   1.0000000   8.0000000   1.0000000   8.0000000   1.0000000   6.0000000   6.0000000
+
+  Atom        81          82          83          84
+ IAtWgt=          12          12          12          12
+ AtmWgt=  12.0000000  12.0000000  12.0000000  12.0000000
+ NucSpn=           0           0           0           0
+ AtZEff=  -0.0000000  -0.0000000  -0.0000000  -0.0000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   0.0000000
+ AtZNuc=   6.0000000   6.0000000   6.0000000   6.0000000
+ Leave Link  101 at Tue Sep  8 05:48:01 2026, MaxMem= 10737418240 cpu:               0.1 elap:               0.1
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l202.exe)
+ Symmetry turned off by external request.
+ Stoichiometry    C51H18O6S9
+ Framework group  C1[X(C51H18O6S9)]
+ Deg. of freedom   246
+ Full point group                 C1      NOp   1
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.267424   -1.399815    0.047046
+      2          6           0       -1.320747   -0.453711    0.044095
+      3          6           0       -1.080361    0.933316    0.027335
+      4          6           0        0.265593    1.372372    0.010362
+      5          6           0        1.346581    0.470513    0.010277
+      6          6           0        1.053973   -0.914625    0.029635
+      7          6           0       -0.318322   -2.825294    0.060892
+      8          1           0       -1.242069   -3.393553    0.061995
+      9          6           0       -2.289520    1.690142    0.025398
+     10          6           0        2.606588    1.138981   -0.005438
+     11          1           0        3.560549    0.623166    0.005347
+     12          6           0        0.918150   -3.417176    0.055535
+     13          6           0       -3.420198    0.915201    0.040538
+     14          6           0        2.500941    2.505685   -0.017766
+     15         16           0       -3.023699   -0.796898    0.067034
+     16         16           0        2.202908   -2.217796    0.041010
+     17         16           0        0.819848    3.018718   -0.018836
+     18          6           0        1.238452   -4.825236    0.060859
+     19          6           0        2.459936   -5.417413   -0.113571
+     20          1           0        3.369763   -4.854927   -0.293500
+     21          6           0        3.560410    3.486848   -0.029387
+     22          6           0        3.462597    4.842264    0.133020
+     23          6           0        4.717627    5.523124    0.071764
+     24          1           0        2.520339    5.350744    0.306643
+     25          6           0       -4.799900    1.341527    0.037998
+     26          6           0       -5.923064    0.576748   -0.125364
+     27          1           0       -5.890233   -0.495003   -0.289122
+     28          6           0       -7.141165    1.322729   -0.079461
+     29          6           0       -8.454721    0.856070   -0.214047
+     30          6           0       -6.902371    2.715092    0.126906
+     31          6           0       -9.486914    1.780639   -0.137696
+     32          1           0       -8.650063   -0.199794   -0.373124
+     33          6           0       -7.928996    3.639642    0.202965
+     34          1           0       -7.734140    4.695894    0.360221
+     35          6           0        1.100719   -7.331935    0.173136
+     36          6           0        0.814036   -8.682470    0.264664
+     37          6           0        2.423209   -6.844844   -0.054991
+     38          6           0        1.875121   -9.591036    0.125386
+     39          1           0       -0.196038   -9.040103    0.438488
+     40          6           0        3.482041   -7.750599   -0.195695
+     41          1           0        4.492028   -7.393590   -0.371146
+     42          6           0        5.800890    4.618951   -0.145727
+     43          6           0        7.114290    5.044488   -0.237313
+     44          6           0        4.972975    6.893996    0.201554
+     45          6           0        7.370936    6.418695   -0.109002
+     46          1           0        7.929156    4.346674   -0.402892
+     47          1           0        4.158713    7.592038    0.368973
+     48          6           0        6.289204    7.324352    0.109737
+     49          6           0        8.626409    7.092275   -0.166613
+     50          6           0        8.523460    8.450239   -0.000827
+     51          1           0        9.577604    6.597739   -0.324701
+     52          6           0       -9.246122    3.172429    0.070003
+     53          6           0      -11.580972    3.151599   -0.053494
+     54          6           0        3.198119   -9.105982   -0.103967
+     55          6           0        1.831941  -11.015225    0.180741
+     56          6           0        3.058253  -11.604114    0.003195
+     57          1           0        0.929763  -11.592474    0.345634
+     58          6           0      -10.458215    3.922267    0.112743
+     59          1           0      -10.507534    4.994638    0.260790
+     60         16           0      -11.195328    1.443935   -0.273432
+     61         16           0       -5.189508    3.044700    0.268120
+     62         16           0        5.227074    2.971031   -0.277875
+     63         16           0        6.854787    8.971889    0.237125
+     64         16           0       -0.038921   -6.011816    0.317772
+     65         16           0        4.341647  -10.418721   -0.243698
+     66          1           0       -2.320023    2.773955   -0.000015
+     67          6           0       11.585160   11.108538   -0.025190
+     68          6           0      -15.415183    4.470616   -0.066419
+     69          6           0        3.831721  -15.584414    0.013185
+     70          8           0       12.735532   10.761405   -0.187322
+     71          8           0        2.957761  -16.407863    0.181310
+     72          8           0      -15.691771    5.641615    0.083256
+     73          8           0        5.127965  -15.897951   -0.184509
+     74          1           0        5.170963  -16.867386   -0.158766
+     75          8           0       11.208706   12.389711    0.160587
+     76          1           0       12.027096   12.911025    0.132552
+     77          8           0      -16.334438    3.501547   -0.249472
+     78          1           0      -17.195642    3.949108   -0.231199
+     79          6           0      -12.914045    3.586680   -0.061259
+     80          6           0        3.347463  -12.976262    0.003079
+     81          6           0        9.567647    9.386234   -0.005815
+     82          6           0       10.461620   10.210944   -0.007404
+     83          6           0      -14.075549    3.947453   -0.070609
+     84          6           0        3.615300  -14.162680    0.000061
+ ---------------------------------------------------------------------
+ Rotational constants (GHZ):           0.0103639           0.0103576           0.0051832
+ Leave Link  202 at Tue Sep  8 05:48:01 2026, MaxMem= 10737418240 cpu:               0.3 elap:               0.0
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l301.exe)
+ Standard basis: 6-31G(d,p) (6D, 7F)
+ Ernie: Thresh=  0.10000D-02 Tol=  0.10000D-05 Strict=F.
+  1116 basis functions,  2190 primitive gaussians,  1116 cartesian basis functions
+   258 alpha electrons      258 beta electrons
+       nuclear repulsion energy      9291.7719334074 Hartrees.
+ IExCor= 4336 DFT=T Ex+Corr=M062X ExCW=0 ScaHFX=  0.540000
+ ScaDFX=  1.000000  1.000000  1.000000  1.000000 ScalE2=  1.000000  1.000000
+ IRadAn=      5 IRanWt=     -1 IRanGd=            0 ICorTp=0 IEmpDi=  4
+ NAtoms=   84 NActive=   84 NUniq=   84 SFac= 1.00D+00 NAtFMM=   60 NAOKFM=T Big=T
+ Integral buffers will be    131072 words long.
+ Raffenetti 2 integral format.
+ Two-electron integral symmetry is turned off.
+ Leave Link  301 at Tue Sep  8 05:48:01 2026, MaxMem= 10737418240 cpu:               0.1 elap:               0.0
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l302.exe)
+ NPDir=0 NMtPBC=     1 NCelOv=     1 NCel=       1 NClECP=     1 NCelD=      1
+         NCelK=      1 NCelE2=     1 NClLst=     1 CellRange=     0.0.
+ One-electron integrals computed using PRISM.
+ NBasis=  1116 RedAO= T EigKep=  1.09D-04  NBF=  1116
+ NBsUse=  1116 1.00D-06 EigRej= -1.00D+00 NBFU=  1116
+ Precomputing XC quadrature grid using
+ IXCGrd= 4 IRadAn=           5 IRanWt=          -1 IRanGd=           0 AccXCQ= 0.00D+00.
+ Generated NRdTot=       0 NPtTot=           0 NUsed=           0 NTot=          32
+ NSgBfM=   707   698   698   703   707 MxSgAt=    84 MxSgA2=    78.
+ Leave Link  302 at Tue Sep  8 05:48:02 2026, MaxMem= 10737418240 cpu:              24.4 elap:               1.2
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l303.exe)
+ DipDrv:  MaxL=1.
+ Leave Link  303 at Tue Sep  8 05:48:02 2026, MaxMem= 10737418240 cpu:               0.9 elap:               0.1
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l401.exe)
+ ExpMin= 1.17D-01 ExpMax= 2.19D+04 ExpMxC= 3.30D+03 IAcc=3 IRadAn=         5 AccDes= 0.00D+00
+ Harris functional with IExCor= 1009 and IRadAn=       5 diagonalized for initial guess.
+ HarFok:  IExCor= 1009 AccDes= 0.00D+00 IRadAn=         5 IDoV= 1 UseB2=F ITyADJ=14
+ ICtDFT=  3500011 ScaDFX=  1.000000  1.000000  1.000000  1.000000
+ FoFCou: FMM=F IPFlag=           0 FMFlag=      100000 FMFlg1=        2001
+         NFxFlg=           0 DoJE=T BraDBF=F KetDBF=T FulRan=T
+         wScrn=  0.000000 ICntrl=       500 IOpCl=  0 I1Cent=   200000004 NGrid=           0
+         NMat0=    1 NMatS0=      1 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Symmetry not used in FoFCou.
+ Harris En= -5985.24189664722    
+ JPrj=0 DoOrth=F DoCkMO=F.
+ Leave Link  401 at Tue Sep  8 05:48:03 2026, MaxMem= 10737418240 cpu:              55.4 elap:               1.5
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l502.exe)
+ Two-electron integral symmetry not used.
+ Closed shell SCF:
+ Using DIIS extrapolation, IDIIS=  1040.
+ NGot= 10737418240 LenX= 10734854718 LenY= 10733608146
+ Requested convergence on RMS density matrix=1.00D-08 within 128 cycles.
+ Requested convergence on MAX density matrix=1.00D-06.
+ Requested convergence on             energy=1.00D-06.
+ No special actions if energy rises.
+ Fock matrices will be formed incrementally for  20 cycles.
+ Integral accuracy reduced to 1.0D-05 until final iterations.
+
+ Cycle   1  Pass 0  IDiag  1:
+ FoFJK:  IHMeth= 1 ICntrl=       0 DoSepK=F KAlg= 0 I1Cent=           0 FoldK=F
+ IRaf= 380000000 NMat=       1 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0 IDoP0=0 IntGTp=1.
+ FoFCou: FMM=T IPFlag=           0 FMFlag=      100000 FMFlg1=        2001
+         NFxFlg=           0 DoJE=F BraDBF=F KetDBF=F FulRan=T
+         wScrn=  0.000000 ICntrl=         0 IOpCl=  0 I1Cent=           0 NGrid=           0
+         NMat0=    1 NMatS0=      1 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Symmetry not used in FoFCou.
+ FMM levels:  10  Number of levels for PrismC:   9
+ E= -5986.15590883024    
+ DIIS: error= 2.92D-02 at cycle   1 NSaved=   1.
+ NSaved= 1 IEnMin= 1 EnMin= -5986.15590883024     IErMin= 1 ErrMin= 2.92D-02
+ ErrMax= 2.92D-02  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.01D+00 BMatP= 2.01D+00
+ IDIUse=3 WtCom= 7.08D-01 WtEn= 2.92D-01
+ Coeff-Com:  0.100D+01
+ Coeff-En:   0.100D+01
+ Coeff:      0.100D+01
+ Gap=     0.267 Goal=   None    Shift=    0.000
+ GapD=    0.267 DampG=1.000 DampE=0.500 DampFc=0.5000 IDamp=-1.
+ Damping current iteration by 5.00D-01
+ RMSDP=3.51D-03 MaxDP=2.50D-01              OVMax= 2.94D-01
+
+ Cycle   2  Pass 0  IDiag  1:
+ RMSU=  1.75D-03    CP:  9.84D-01
+ E= -5987.00464213409     Delta-E=       -0.848733303854 Rises=F Damp=T
+ DIIS: error= 9.78D-03 at cycle   2 NSaved=   2.
+ NSaved= 2 IEnMin= 2 EnMin= -5987.00464213409     IErMin= 2 ErrMin= 9.78D-03
+ ErrMax= 9.78D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.64D-01 BMatP= 2.01D+00
+ IDIUse=3 WtCom= 9.02D-01 WtEn= 9.78D-02
+ Coeff-Com:  0.197D-01 0.980D+00
+ Coeff-En:   0.910D-01 0.909D+00
+ Coeff:      0.267D-01 0.973D+00
+ Gap=     0.276 Goal=   None    Shift=    0.000
+ RMSDP=1.16D-03 MaxDP=1.05D-01 DE=-8.49D-01 OVMax= 2.02D-01
+
+ Cycle   3  Pass 0  IDiag  1:
+ RMSU=  1.10D-03    CP:  9.64D-01  8.39D-01
+ E= -5987.96035107807     Delta-E=       -0.955708943977 Rises=F Damp=F
+ DIIS: error= 8.73D-03 at cycle   3 NSaved=   3.
+ NSaved= 3 IEnMin= 3 EnMin= -5987.96035107807     IErMin= 3 ErrMin= 8.73D-03
+ ErrMax= 8.73D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 8.07D-02 BMatP= 1.64D-01
+ IDIUse=3 WtCom= 9.13D-01 WtEn= 8.73D-02
+ Coeff-Com: -0.512D-01 0.406D+00 0.646D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.100D+01
+ Coeff:     -0.467D-01 0.370D+00 0.677D+00
+ Gap=     0.179 Goal=   None    Shift=    0.000
+ RMSDP=4.78D-04 MaxDP=2.98D-02 DE=-9.56D-01 OVMax= 5.76D-02
+
+ Cycle   4  Pass 0  IDiag  1:
+ RMSU=  4.05D-04    CP:  9.64D-01  9.22D-01  8.10D-01
+ E= -5988.01634881388     Delta-E=       -0.055997735806 Rises=F Damp=F
+ DIIS: error= 4.78D-03 at cycle   4 NSaved=   4.
+ NSaved= 4 IEnMin= 4 EnMin= -5988.01634881388     IErMin= 4 ErrMin= 4.78D-03
+ ErrMax= 4.78D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 3.01D-02 BMatP= 8.07D-02
+ IDIUse=3 WtCom= 9.52D-01 WtEn= 4.78D-02
+ Coeff-Com: -0.212D-01 0.704D-01 0.399D+00 0.552D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.265D+00 0.735D+00
+ Coeff:     -0.202D-01 0.670D-01 0.393D+00 0.561D+00
+ Gap=     0.178 Goal=   None    Shift=    0.000
+ RMSDP=2.03D-04 MaxDP=1.18D-02 DE=-5.60D-02 OVMax= 2.55D-02
+
+ Cycle   5  Pass 0  IDiag  1:
+ RMSU=  1.17D-04    CP:  9.63D-01  9.12D-01  8.81D-01  6.43D-01
+ E= -5988.04468262119     Delta-E=       -0.028333807317 Rises=F Damp=F
+ DIIS: error= 7.29D-04 at cycle   5 NSaved=   5.
+ NSaved= 5 IEnMin= 5 EnMin= -5988.04468262119     IErMin= 5 ErrMin= 7.29D-04
+ ErrMax= 7.29D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.30D-03 BMatP= 3.01D-02
+ IDIUse=3 WtCom= 9.93D-01 WtEn= 7.29D-03
+ Coeff-Com: -0.402D-02 0.487D-02 0.151D+00 0.273D+00 0.575D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.100D+01
+ Coeff:     -0.399D-02 0.483D-02 0.150D+00 0.271D+00 0.578D+00
+ Gap=     0.179 Goal=   None    Shift=    0.000
+ RMSDP=5.47D-05 MaxDP=3.15D-03 DE=-2.83D-02 OVMax= 8.35D-03
+
+ Cycle   6  Pass 0  IDiag  1:
+ RMSU=  3.86D-05    CP:  9.63D-01  9.08D-01  8.95D-01  6.87D-01  7.40D-01
+ E= -5988.04606218965     Delta-E=       -0.001379568461 Rises=F Damp=F
+ DIIS: error= 3.31D-04 at cycle   6 NSaved=   6.
+ NSaved= 6 IEnMin= 6 EnMin= -5988.04606218965     IErMin= 6 ErrMin= 3.31D-04
+ ErrMax= 3.31D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.72D-04 BMatP= 1.30D-03
+ IDIUse=3 WtCom= 9.97D-01 WtEn= 3.31D-03
+ Coeff-Com:  0.196D-02-0.928D-02 0.243D-01 0.633D-01 0.280D+00 0.639D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.100D+01
+ Coeff:      0.196D-02-0.925D-02 0.243D-01 0.631D-01 0.280D+00 0.640D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=2.33D-05 MaxDP=1.86D-03 DE=-1.38D-03 OVMax= 3.52D-03
+
+ Cycle   7  Pass 0  IDiag  1:
+ RMSU=  1.88D-05    CP:  9.63D-01  9.06D-01  9.02D-01  6.96D-01  8.08D-01
+                    CP:  8.53D-01
+ E= -5988.04628218621     Delta-E=       -0.000219996560 Rises=F Damp=F
+ DIIS: error= 1.31D-04 at cycle   7 NSaved=   7.
+ NSaved= 7 IEnMin= 7 EnMin= -5988.04628218621     IErMin= 7 ErrMin= 1.31D-04
+ ErrMax= 1.31D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 3.48D-05 BMatP= 1.72D-04
+ IDIUse=3 WtCom= 9.99D-01 WtEn= 1.31D-03
+ Coeff-Com:  0.236D-02-0.705D-02-0.214D-01-0.306D-01 0.944D-03 0.320D+00
+ Coeff-Com:  0.736D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.000D+00
+ Coeff-En:   0.100D+01
+ Coeff:      0.236D-02-0.705D-02-0.214D-01-0.306D-01 0.943D-03 0.320D+00
+ Coeff:      0.736D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=1.24D-05 MaxDP=8.79D-04 DE=-2.20D-04 OVMax= 1.86D-03
+
+ Cycle   8  Pass 0  IDiag  1:
+ RMSU=  7.63D-06    CP:  9.63D-01  9.04D-01  9.05D-01  7.04D-01  8.41D-01
+                    CP:  1.03D+00  8.87D-01
+ E= -5988.04633952654     Delta-E=       -0.000057340323 Rises=F Damp=F
+ DIIS: error= 6.25D-05 at cycle   8 NSaved=   8.
+ NSaved= 8 IEnMin= 8 EnMin= -5988.04633952654     IErMin= 8 ErrMin= 6.25D-05
+ ErrMax= 6.25D-05  0.00D+00 EMaxC= 1.00D-01 BMatC= 6.21D-06 BMatP= 3.48D-05
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.918D-03-0.218D-02-0.132D-01-0.242D-01-0.437D-01 0.577D-01
+ Coeff-Com:  0.372D+00 0.653D+00
+ Coeff:      0.918D-03-0.218D-02-0.132D-01-0.242D-01-0.437D-01 0.577D-01
+ Coeff:      0.372D+00 0.653D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=4.61D-06 MaxDP=2.86D-04 DE=-5.73D-05 OVMax= 8.55D-04
+
+ Initial convergence to 1.0D-05 achieved.  Increase integral accuracy.
+ Cycle   9  Pass 1  IDiag  1:
+ E= -5988.04743733262     Delta-E=       -0.001097806084 Rises=F Damp=F
+ DIIS: error= 2.29D-04 at cycle   1 NSaved=   1.
+ NSaved= 1 IEnMin= 1 EnMin= -5988.04743733262     IErMin= 1 ErrMin= 2.29D-04
+ ErrMax= 2.29D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.88D-05 BMatP= 1.88D-05
+ IDIUse=3 WtCom= 9.98D-01 WtEn= 2.29D-03
+ Coeff-Com:  0.100D+01
+ Coeff-En:   0.100D+01
+ Coeff:      0.100D+01
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=4.61D-06 MaxDP=2.86D-04 DE=-1.10D-03 OVMax= 3.15D-04
+
+ Cycle  10  Pass 1  IDiag  1:
+ RMSU=  8.37D-05    CP:  1.00D+00
+ E= -5988.04744924074     Delta-E=       -0.000011908118 Rises=F Damp=F
+ DIIS: error= 2.22D-05 at cycle   2 NSaved=   2.
+ NSaved= 2 IEnMin= 2 EnMin= -5988.04744924074     IErMin= 2 ErrMin= 2.22D-05
+ ErrMax= 2.22D-05  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.06D-06 BMatP= 1.88D-05
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.674D-01 0.933D+00
+ Coeff:      0.674D-01 0.933D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=3.25D-06 MaxDP=2.29D-04 DE=-1.19D-05 OVMax= 3.30D-04
+
+ Cycle  11  Pass 1  IDiag  1:
+ RMSU=  2.51D-06    CP:  1.00D+00  1.02D+00
+ E= -5988.04744838021     Delta-E=        0.000000860533 Rises=F Damp=F
+ DIIS: error= 3.37D-05 at cycle   3 NSaved=   3.
+ NSaved= 3 IEnMin= 2 EnMin= -5988.04744924074     IErMin= 2 ErrMin= 2.22D-05
+ ErrMax= 3.37D-05  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.07D-06 BMatP= 1.06D-06
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.982D-02 0.589D+00 0.421D+00
+ Coeff:     -0.982D-02 0.589D+00 0.421D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=1.42D-06 MaxDP=1.22D-04 DE= 8.61D-07 OVMax= 2.35D-04
+
+ Cycle  12  Pass 1  IDiag  1:
+ RMSU=  6.58D-07    CP:  1.00D+00  1.03D+00  5.06D-01
+ E= -5988.04745029293     Delta-E=       -0.000001912720 Rises=F Damp=F
+ DIIS: error= 4.54D-06 at cycle   4 NSaved=   4.
+ NSaved= 4 IEnMin= 4 EnMin= -5988.04745029293     IErMin= 4 ErrMin= 4.54D-06
+ ErrMax= 4.54D-06  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.93D-08 BMatP= 1.06D-06
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.674D-02 0.281D+00 0.215D+00 0.511D+00
+ Coeff:     -0.674D-02 0.281D+00 0.215D+00 0.511D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=2.22D-07 MaxDP=1.91D-05 DE=-1.91D-06 OVMax= 3.42D-05
+
+ Cycle  13  Pass 1  IDiag  1:
+ RMSU=  2.12D-07    CP:  1.00D+00  1.03D+00  5.26D-01  9.47D-01
+ E= -5988.04745032482     Delta-E=       -0.000000031889 Rises=F Damp=F
+ DIIS: error= 1.26D-06 at cycle   5 NSaved=   5.
+ NSaved= 5 IEnMin= 5 EnMin= -5988.04745032482     IErMin= 5 ErrMin= 1.26D-06
+ ErrMax= 1.26D-06  0.00D+00 EMaxC= 1.00D-01 BMatC= 3.14D-09 BMatP= 2.93D-08
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.531D-03-0.142D-01-0.632D-02 0.205D+00 0.816D+00
+ Coeff:     -0.531D-03-0.142D-01-0.632D-02 0.205D+00 0.816D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=1.28D-07 MaxDP=1.07D-05 DE=-3.19D-08 OVMax= 3.76D-05
+
+ Cycle  14  Pass 1  IDiag  1:
+ RMSU=  9.98D-08    CP:  1.00D+00  1.03D+00  5.38D-01  1.05D+00  1.03D+00
+ E= -5988.04745033238     Delta-E=       -0.000000007567 Rises=F Damp=F
+ DIIS: error= 8.04D-07 at cycle   6 NSaved=   6.
+ NSaved= 6 IEnMin= 6 EnMin= -5988.04745033238     IErMin= 6 ErrMin= 8.04D-07
+ ErrMax= 8.04D-07  0.00D+00 EMaxC= 1.00D-01 BMatC= 9.32D-10 BMatP= 3.14D-09
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.110D-02-0.650D-01-0.482D-01-0.109D-01 0.422D+00 0.701D+00
+ Coeff:      0.110D-02-0.650D-01-0.482D-01-0.109D-01 0.422D+00 0.701D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=6.62D-08 MaxDP=4.59D-06 DE=-7.57D-09 OVMax= 1.85D-05
+
+ Cycle  15  Pass 1  IDiag  1:
+ RMSU=  4.85D-08    CP:  1.00D+00  1.03D+00  5.38D-01  1.10D+00  1.17D+00
+                    CP:  1.13D+00
+ E= -5988.04745033391     Delta-E=       -0.000000001530 Rises=F Damp=F
+ DIIS: error= 3.89D-07 at cycle   7 NSaved=   7.
+ NSaved= 7 IEnMin= 7 EnMin= -5988.04745033391     IErMin= 7 ErrMin= 3.89D-07
+ ErrMax= 3.89D-07  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.43D-10 BMatP= 9.32D-10
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.622D-03-0.285D-01-0.222D-01-0.477D-01 0.553D-01 0.336D+00
+ Coeff-Com:  0.707D+00
+ Coeff:      0.622D-03-0.285D-01-0.222D-01-0.477D-01 0.553D-01 0.336D+00
+ Coeff:      0.707D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=2.69D-08 MaxDP=2.01D-06 DE=-1.53D-09 OVMax= 8.02D-06
+
+ Cycle  16  Pass 1  IDiag  1:
+ RMSU=  1.81D-08    CP:  1.00D+00  1.03D+00  5.38D-01  1.11D+00  1.23D+00
+                    CP:  1.26D+00  1.12D+00
+ E= -5988.04745033409     Delta-E=       -0.000000000182 Rises=F Damp=F
+ DIIS: error= 1.13D-07 at cycle   8 NSaved=   8.
+ NSaved= 8 IEnMin= 8 EnMin= -5988.04745033409     IErMin= 8 ErrMin= 1.13D-07
+ ErrMax= 1.13D-07  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.92D-11 BMatP= 1.43D-10
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.489D-04 0.545D-03-0.649D-04-0.179D-01-0.558D-01 0.310D-02
+ Coeff-Com:  0.302D+00 0.768D+00
+ Coeff:      0.489D-04 0.545D-03-0.649D-04-0.179D-01-0.558D-01 0.310D-02
+ Coeff:      0.302D+00 0.768D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=1.07D-08 MaxDP=1.01D-06 DE=-1.82D-10 OVMax= 3.46D-06
+
+ Cycle  17  Pass 1  IDiag  1:
+ RMSU=  5.24D-09    CP:  1.00D+00  1.03D+00  5.38D-01  1.11D+00  1.24D+00
+                    CP:  1.33D+00  1.21D+00  8.86D-01
+ E= -5988.04745033439     Delta-E=       -0.000000000298 Rises=F Damp=F
+ DIIS: error= 2.64D-08 at cycle   9 NSaved=   9.
+ NSaved= 9 IEnMin= 9 EnMin= -5988.04745033439     IErMin= 9 ErrMin= 2.64D-08
+ ErrMax= 2.64D-08  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.73D-12 BMatP= 1.92D-11
+ IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.409D-04 0.297D-02 0.212D-02-0.287D-02-0.267D-01-0.264D-01
+ Coeff-Com:  0.559D-01 0.301D+00 0.694D+00
+ Coeff:     -0.409D-04 0.297D-02 0.212D-02-0.287D-02-0.267D-01-0.264D-01
+ Coeff:      0.559D-01 0.301D+00 0.694D+00
+ Gap=     0.180 Goal=   None    Shift=    0.000
+ RMSDP=2.45D-09 MaxDP=2.42D-07 DE=-2.98D-10 OVMax= 6.82D-07
+
+ SCF Done:  E(RM062X) =  -5988.04745033     A.U. after   17 cycles
+            NFock= 17  Conv=0.24D-08     -V/T= 2.0051
+ KE= 5.957425545952D+03 PE=-3.268233600254D+04 EE= 1.144509107284D+04
+ Leave Link  502 at Tue Sep  8 05:48:51 2026, MaxMem= 10737418240 cpu:            2124.6 elap:              47.2
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l508.exe)
+ QCSCF skips out because SCF is already converged.
+ Leave Link  508 at Tue Sep  8 05:48:51 2026, MaxMem= 10737418240 cpu:               0.6 elap:               0.0
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l801.exe)
+ DoSCS=F DFT=T ScalE2(SS,OS)=  1.000000  1.000000
+ Range of M.O.s used for correlation:     1  1116
+ NBasis=  1116 NAE=   258 NBE=   258 NFC=     0 NFV=     0
+ NROrb=   1116 NOA=   258 NOB=   258 NVA=   858 NVB=   858
+
+ **** Warning!!: The largest alpha MO coefficient is  0.11019969D+02
+
+ Leave Link  801 at Tue Sep  8 05:48:51 2026, MaxMem= 10737418240 cpu:               0.1 elap:               0.4
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l1002.exe)
+ Minotr:  Closed shell wavefunction.
+          Direct CPHF calculation.
+          Differentiating once with respect to electric field.
+                with respect to dipole field.
+          Electric field/nuclear overlap derivatives assumed to be zero.
+          Requested convergence is 1.0D-08 RMS, and 1.0D-07 maximum.
+          Secondary convergence is 1.0D-12 RMS, and 1.0D-12 maximum.
+          NewPWx=F KeepS1=T KeepF1=T KeepIn=T MapXYZ=F SortEE=F KeepMc=T.
+        26272 words used for storage of precomputed grid.
+ Two-electron integral symmetry not used.
+          MDV=   10737418240 using IRadAn=       1.
+          Solving linear equations simultaneously, MaxMat=      96.
+          There are     3 degrees of freedom in the 1st order CPHF.  IDoFFX=0 NUNeed=     3.
+      3 vectors produced by pass  0 Test12= 7.38D-12 3.33D-08 XBig12= 1.27D+03 1.24D+01.
+ AX will form     3 AO Fock derivatives at one time.
+ FoFJK:  IHMeth= 1 ICntrl=       0 DoSepK=F KAlg= 0 I1Cent=           0 FoldK=F
+ IRaf= 350000000 NMat=       3 IRICut=       1 DoRegI=T DoRafI=F ISym2E= 0 IDoP0=0 IntGTp=1.
+ FoFCou: FMM=T IPFlag=           0 FMFlag=      100000 FMFlg1=        2001
+         NFxFlg=           0 DoJE=F BraDBF=F KetDBF=F FulRan=T
+         wScrn=  0.000000 ICntrl=         0 IOpCl=  0 I1Cent=           0 NGrid=           0
+         NMat0=    3 NMatS0=      3 NMatT0=    0 NMatD0=    3 NMtDS0=    0 NMtDT0=    0
+ Symmetry not used in FoFCou.
+ FMM levels:  10  Number of levels for PrismC:   9
+      3 vectors produced by pass  1 Test12= 7.38D-12 3.33D-08 XBig12= 4.02D+02 4.87D+00.
+      3 vectors produced by pass  2 Test12= 7.38D-12 3.33D-08 XBig12= 7.26D+01 1.15D+00.
+      3 vectors produced by pass  3 Test12= 7.38D-12 3.33D-08 XBig12= 3.43D+01 8.51D-01.
+      3 vectors produced by pass  4 Test12= 7.38D-12 3.33D-08 XBig12= 7.86D+00 2.89D-01.
+      3 vectors produced by pass  5 Test12= 7.38D-12 3.33D-08 XBig12= 3.42D+00 2.60D-01.
+      3 vectors produced by pass  6 Test12= 7.38D-12 3.33D-08 XBig12= 1.04D+00 1.36D-01.
+      3 vectors produced by pass  7 Test12= 7.38D-12 3.33D-08 XBig12= 4.72D-01 7.24D-02.
+      3 vectors produced by pass  8 Test12= 7.38D-12 3.33D-08 XBig12= 1.27D-01 4.37D-02.
+      3 vectors produced by pass  9 Test12= 7.38D-12 3.33D-08 XBig12= 4.63D-02 2.70D-02.
+      3 vectors produced by pass 10 Test12= 7.38D-12 3.33D-08 XBig12= 1.38D-02 1.28D-02.
+      3 vectors produced by pass 11 Test12= 7.38D-12 3.33D-08 XBig12= 5.31D-03 1.13D-02.
+      3 vectors produced by pass 12 Test12= 7.38D-12 3.33D-08 XBig12= 1.34D-03 5.32D-03.
+      3 vectors produced by pass 13 Test12= 7.38D-12 3.33D-08 XBig12= 3.98D-04 2.62D-03.
+      3 vectors produced by pass 14 Test12= 7.38D-12 3.33D-08 XBig12= 1.07D-04 1.68D-03.
+      3 vectors produced by pass 15 Test12= 7.38D-12 3.33D-08 XBig12= 2.57D-05 5.51D-04.
+      3 vectors produced by pass 16 Test12= 7.38D-12 3.33D-08 XBig12= 7.52D-06 2.38D-04.
+      3 vectors produced by pass 17 Test12= 7.38D-12 3.33D-08 XBig12= 2.36D-06 1.85D-04.
+      3 vectors produced by pass 18 Test12= 7.38D-12 3.33D-08 XBig12= 5.62D-07 7.12D-05.
+      3 vectors produced by pass 19 Test12= 7.38D-12 3.33D-08 XBig12= 1.56D-07 3.74D-05.
+      3 vectors produced by pass 20 Test12= 7.38D-12 3.33D-08 XBig12= 4.17D-08 1.78D-05.
+      3 vectors produced by pass 21 Test12= 7.38D-12 3.33D-08 XBig12= 9.54D-09 9.35D-06.
+      3 vectors produced by pass 22 Test12= 7.38D-12 3.33D-08 XBig12= 2.41D-09 4.72D-06.
+      3 vectors produced by pass 23 Test12= 7.38D-12 3.33D-08 XBig12= 6.75D-10 2.38D-06.
+      3 vectors produced by pass 24 Test12= 7.38D-12 3.33D-08 XBig12= 1.79D-10 1.31D-06.
+      3 vectors produced by pass 25 Test12= 7.38D-12 3.33D-08 XBig12= 5.26D-11 7.64D-07.
+      3 vectors produced by pass 26 Test12= 7.38D-12 3.33D-08 XBig12= 1.02D-11 3.08D-07.
+      2 vectors produced by pass 27 Test12= 7.38D-12 3.33D-08 XBig12= 2.09D-12 9.51D-08.
+      2 vectors produced by pass 28 Test12= 7.38D-12 3.33D-08 XBig12= 3.95D-13 5.35D-08.
+ InvSVY:  IOpt=1 It=  1 EMax= 2.13D-14
+ Solved reduced A of dimension    85 with     3 vectors.
+ FullF1:  Do perturbations      1 to       3.
+ SCF Polarizability for W=    0.000000:
+                1             2             3 
+      1  0.147709D+04
+      2  0.219825D+00  0.147722D+04
+      3 -0.126762D+02  0.222070D+02  0.245543D+03
+ Isotropic polarizability for W=    0.000000     1066.62 Bohr**3.
+ SCF Static Hyperpolarizability:
+ K=  1 block:
+                1 
+      1 -0.620835D+04
+ K=  2 block:
+                1             2 
+      1  0.833670D+04
+      2  0.621621D+04 -0.834037D+04
+ K=  3 block:
+                1             2             3 
+      1 -0.526808D+02
+      2  0.133316D+02 -0.242072D+02
+      3 -0.342470D+00  0.364082D+00 -0.177159D+00
+ End of Minotr F.D. properties file   721 does not exist.
+ End of Minotr F.D. properties file   722 does not exist.
+ End of Minotr F.D. properties file   788 does not exist.
+ Leave Link 1002 at Tue Sep  8 05:50:19 2026, MaxMem= 10737418240 cpu:            4494.3 elap:              88.0
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l601.exe)
+ Copying SCF densities to generalized density rwf, IOpCl= 0 IROHF=0.
+
+ **********************************************************************
+
+            Population analysis using the SCF Density.
+
+ **********************************************************************
+
+ Alpha  occ. eigenvalues --  -89.97247 -89.97246 -89.97246 -89.96569 -89.96569
+ Alpha  occ. eigenvalues --  -89.96568 -89.96451 -89.96451 -89.96451 -19.69757
+ Alpha  occ. eigenvalues --  -19.69757 -19.69757 -19.64578 -19.64578 -19.64578
+ Alpha  occ. eigenvalues --  -10.71279 -10.71279 -10.71279 -10.62210 -10.62210
+ Alpha  occ. eigenvalues --  -10.62210 -10.61900 -10.61899 -10.61899 -10.61828
+ Alpha  occ. eigenvalues --  -10.61827 -10.61827 -10.61294 -10.61292 -10.61292
+ Alpha  occ. eigenvalues --  -10.60747 -10.60747 -10.60746 -10.60685 -10.60685
+ Alpha  occ. eigenvalues --  -10.60684 -10.59202 -10.59202 -10.59200 -10.59136
+ Alpha  occ. eigenvalues --  -10.59136 -10.59135 -10.58816 -10.58816 -10.58816
+ Alpha  occ. eigenvalues --  -10.58714 -10.58714 -10.58714 -10.58626 -10.58626
+ Alpha  occ. eigenvalues --  -10.58626 -10.58482 -10.58482 -10.58481 -10.58354
+ Alpha  occ. eigenvalues --  -10.58353 -10.58353 -10.58294 -10.58294 -10.58294
+ Alpha  occ. eigenvalues --  -10.57928 -10.57928 -10.57927 -10.57825 -10.57825
+ Alpha  occ. eigenvalues --  -10.57824  -8.31782  -8.31781  -8.31781  -8.31116
+ Alpha  occ. eigenvalues --   -8.31116  -8.31115  -8.31021  -8.31021  -8.31021
+ Alpha  occ. eigenvalues --   -6.23798  -6.23798  -6.23797  -6.23577  -6.23577
+ Alpha  occ. eigenvalues --   -6.23576  -6.23289  -6.23288  -6.23288  -6.23132
+ Alpha  occ. eigenvalues --   -6.23131  -6.23131  -6.23045  -6.23045  -6.23045
+ Alpha  occ. eigenvalues --   -6.22911  -6.22911  -6.22911  -6.22827  -6.22827
+ Alpha  occ. eigenvalues --   -6.22827  -6.22592  -6.22592  -6.22592  -6.22502
+ Alpha  occ. eigenvalues --   -6.22501  -6.22501  -1.24365  -1.24365  -1.24365
+ Alpha  occ. eigenvalues --   -1.14677  -1.14677  -1.14677  -1.04321  -1.02905
+ Alpha  occ. eigenvalues --   -1.02905  -1.02691  -1.01087  -1.01087  -1.00105
+ Alpha  occ. eigenvalues --   -0.99137  -0.99137  -0.94636  -0.93709  -0.93709
+ Alpha  occ. eigenvalues --   -0.91360  -0.90101  -0.90101  -0.89994  -0.89536
+ Alpha  occ. eigenvalues --   -0.89536  -0.88534  -0.88037  -0.88036  -0.85322
+ Alpha  occ. eigenvalues --   -0.85321  -0.85308  -0.84573  -0.84573  -0.83796
+ Alpha  occ. eigenvalues --   -0.82884  -0.81006  -0.81006  -0.79869  -0.79868
+ Alpha  occ. eigenvalues --   -0.79795  -0.78244  -0.77261  -0.77260  -0.74358
+ Alpha  occ. eigenvalues --   -0.73411  -0.73410  -0.70106  -0.69859  -0.69859
+ Alpha  occ. eigenvalues --   -0.68824  -0.68823  -0.68746  -0.67007  -0.67006
+ Alpha  occ. eigenvalues --   -0.66661  -0.65352  -0.65351  -0.64689  -0.62783
+ Alpha  occ. eigenvalues --   -0.62763  -0.62763  -0.62183  -0.62182  -0.62145
+ Alpha  occ. eigenvalues --   -0.59762  -0.59761  -0.58985  -0.58049  -0.58048
+ Alpha  occ. eigenvalues --   -0.58043  -0.57571  -0.57474  -0.57474  -0.56659
+ Alpha  occ. eigenvalues --   -0.56001  -0.56000  -0.54376  -0.54340  -0.54340
+ Alpha  occ. eigenvalues --   -0.54340  -0.54230  -0.54229  -0.52886  -0.52847
+ Alpha  occ. eigenvalues --   -0.52836  -0.52402  -0.52232  -0.51095  -0.51065
+ Alpha  occ. eigenvalues --   -0.50850  -0.50840  -0.50585  -0.50452  -0.49382
+ Alpha  occ. eigenvalues --   -0.49379  -0.49378  -0.49251  -0.49249  -0.49248
+ Alpha  occ. eigenvalues --   -0.48473  -0.48472  -0.47471  -0.47470  -0.47284
+ Alpha  occ. eigenvalues --   -0.46624  -0.46457  -0.46198  -0.46195  -0.45751
+ Alpha  occ. eigenvalues --   -0.45736  -0.44922  -0.44901  -0.44335  -0.43942
+ Alpha  occ. eigenvalues --   -0.43940  -0.43259  -0.42535  -0.42384  -0.42274
+ Alpha  occ. eigenvalues --   -0.41484  -0.41479  -0.41202  -0.41192  -0.41153
+ Alpha  occ. eigenvalues --   -0.40424  -0.40423  -0.40348  -0.40210  -0.39966
+ Alpha  occ. eigenvalues --   -0.39965  -0.38673  -0.38281  -0.38281  -0.38281
+ Alpha  occ. eigenvalues --   -0.38056  -0.38055  -0.37197  -0.36649  -0.36648
+ Alpha  occ. eigenvalues --   -0.34812  -0.34812  -0.34812  -0.34740  -0.34692
+ Alpha  occ. eigenvalues --   -0.34691  -0.32508  -0.32508  -0.32262  -0.31153
+ Alpha  occ. eigenvalues --   -0.29575  -0.29574  -0.28160  -0.27299  -0.27298
+ Alpha  occ. eigenvalues --   -0.25962  -0.24847  -0.24845
+ Alpha virt. eigenvalues --   -0.06839  -0.06837  -0.06658  -0.03245  -0.03244
+ Alpha virt. eigenvalues --   -0.02375   0.01131   0.01132   0.01161   0.01921
+ Alpha virt. eigenvalues --    0.02263   0.02277   0.02851   0.02858   0.02920
+ Alpha virt. eigenvalues --    0.03546   0.03913   0.03960   0.04074   0.04834
+ Alpha virt. eigenvalues --    0.04900   0.05720   0.05741   0.05807   0.05830
+ Alpha virt. eigenvalues --    0.05882   0.07570   0.08784   0.08785   0.09444
+ Alpha virt. eigenvalues --    0.10094   0.10145   0.10755   0.11216   0.12073
+ Alpha virt. eigenvalues --    0.12129   0.12530   0.12535   0.12776   0.12929
+ Alpha virt. eigenvalues --    0.12930   0.14740   0.14819   0.14820   0.16454
+ Alpha virt. eigenvalues --    0.16550   0.16552   0.17704   0.17715   0.17854
+ Alpha virt. eigenvalues --    0.18472   0.18542   0.18656   0.19035   0.19228
+ Alpha virt. eigenvalues --    0.19236   0.19594   0.19602   0.19855   0.20110
+ Alpha virt. eigenvalues --    0.20878   0.20920   0.21336   0.21341   0.21477
+ Alpha virt. eigenvalues --    0.21479   0.21489   0.22080   0.22765   0.22852
+ Alpha virt. eigenvalues --    0.22857   0.23386   0.23965   0.23971   0.24657
+ Alpha virt. eigenvalues --    0.24762   0.24769   0.25233   0.26081   0.26082
+ Alpha virt. eigenvalues --    0.26803   0.27461   0.27461   0.27712   0.27800
+ Alpha virt. eigenvalues --    0.28304   0.28317   0.29800   0.29801   0.30486
+ Alpha virt. eigenvalues --    0.30847   0.30848   0.31080   0.31889   0.31890
+ Alpha virt. eigenvalues --    0.32596   0.32597   0.32653   0.32952   0.33280
+ Alpha virt. eigenvalues --    0.33282   0.34247   0.34331   0.34332   0.35670
+ Alpha virt. eigenvalues --    0.36825   0.36830   0.37653   0.37805   0.38140
+ Alpha virt. eigenvalues --    0.38307   0.38437   0.38507   0.38815   0.39053
+ Alpha virt. eigenvalues --    0.39070   0.39162   0.39204   0.39233   0.39590
+ Alpha virt. eigenvalues --    0.39937   0.39947   0.40711   0.41315   0.42009
+ Alpha virt. eigenvalues --    0.42011   0.42432   0.42433   0.43248   0.43485
+ Alpha virt. eigenvalues --    0.43656   0.43658   0.45066   0.45067   0.45297
+ Alpha virt. eigenvalues --    0.45587   0.45628   0.45629   0.46292   0.46297
+ Alpha virt. eigenvalues --    0.46978   0.47557   0.47717   0.47722   0.48602
+ Alpha virt. eigenvalues --    0.49081   0.49093   0.50298   0.50751   0.50787
+ Alpha virt. eigenvalues --    0.54032   0.54046   0.54127   0.54439   0.54519
+ Alpha virt. eigenvalues --    0.54606   0.54776   0.54804   0.54810   0.55044
+ Alpha virt. eigenvalues --    0.55289   0.55327   0.55615   0.55795   0.55981
+ Alpha virt. eigenvalues --    0.56687   0.56809   0.57290   0.57339   0.57357
+ Alpha virt. eigenvalues --    0.57772   0.57789   0.58149   0.58173   0.58308
+ Alpha virt. eigenvalues --    0.58312   0.58324   0.59111   0.59345   0.59356
+ Alpha virt. eigenvalues --    0.59356   0.60038   0.60254   0.60318   0.60454
+ Alpha virt. eigenvalues --    0.60479   0.61290   0.61453   0.61710   0.61756
+ Alpha virt. eigenvalues --    0.61962   0.62013   0.62296   0.62874   0.62945
+ Alpha virt. eigenvalues --    0.63053   0.63142   0.63164   0.63371   0.63432
+ Alpha virt. eigenvalues --    0.63489   0.64026   0.64039   0.64055   0.64294
+ Alpha virt. eigenvalues --    0.64298   0.64349   0.65426   0.65756   0.65781
+ Alpha virt. eigenvalues --    0.65805   0.66205   0.66247   0.66268   0.67006
+ Alpha virt. eigenvalues --    0.67168   0.67195   0.67312   0.67331   0.67568
+ Alpha virt. eigenvalues --    0.68420   0.68781   0.68788   0.69435   0.70053
+ Alpha virt. eigenvalues --    0.70101   0.71760   0.71760   0.71770   0.72814
+ Alpha virt. eigenvalues --    0.73195   0.73212   0.74533   0.74867   0.74961
+ Alpha virt. eigenvalues --    0.75299   0.75605   0.76212   0.77007   0.77151
+ Alpha virt. eigenvalues --    0.77322   0.77329   0.77342   0.77604   0.77952
+ Alpha virt. eigenvalues --    0.78363   0.78441   0.78964   0.78987   0.79403
+ Alpha virt. eigenvalues --    0.79410   0.79411   0.80075   0.80319   0.80360
+ Alpha virt. eigenvalues --    0.80976   0.82186   0.82235   0.82433   0.82469
+ Alpha virt. eigenvalues --    0.82588   0.82606   0.82646   0.82654   0.82666
+ Alpha virt. eigenvalues --    0.83896   0.83926   0.84149   0.84252   0.84665
+ Alpha virt. eigenvalues --    0.84671   0.84693   0.85009   0.85119   0.85505
+ Alpha virt. eigenvalues --    0.85525   0.86536   0.86546   0.86549   0.87143
+ Alpha virt. eigenvalues --    0.87662   0.87667   0.88917   0.89208   0.89209
+ Alpha virt. eigenvalues --    0.89326   0.89357   0.89395   0.89623   0.90197
+ Alpha virt. eigenvalues --    0.90205   0.90324   0.90396   0.90408   0.91003
+ Alpha virt. eigenvalues --    0.91026   0.91810   0.91831   0.92142   0.93347
+ Alpha virt. eigenvalues --    0.93351   0.93454   0.93575   0.93662   0.93666
+ Alpha virt. eigenvalues --    0.94372   0.94511   0.94735   0.94746   0.95262
+ Alpha virt. eigenvalues --    0.95273   0.95456   0.95488   0.95598   0.95611
+ Alpha virt. eigenvalues --    0.96008   0.96013   0.96190   0.96926   0.97015
+ Alpha virt. eigenvalues --    0.97432   0.97578   0.97600   0.98478   0.98645
+ Alpha virt. eigenvalues --    0.98646   0.98648   0.98653   0.98657   0.99140
+ Alpha virt. eigenvalues --    0.99762   0.99799   1.00872   1.01339   1.01359
+ Alpha virt. eigenvalues --    1.02465   1.02892   1.03002   1.03490   1.03498
+ Alpha virt. eigenvalues --    1.03633   1.04079   1.04278   1.04289   1.04508
+ Alpha virt. eigenvalues --    1.04602   1.05254   1.05260   1.05788   1.06398
+ Alpha virt. eigenvalues --    1.06419   1.07185   1.07194   1.07594   1.08117
+ Alpha virt. eigenvalues --    1.08653   1.08659   1.09490   1.09493   1.09556
+ Alpha virt. eigenvalues --    1.09739   1.09935   1.09941   1.10628   1.10851
+ Alpha virt. eigenvalues --    1.10856   1.11570   1.11573   1.12125   1.12385
+ Alpha virt. eigenvalues --    1.12386   1.12387   1.12903   1.13724   1.13738
+ Alpha virt. eigenvalues --    1.15739   1.16480   1.16896   1.16914   1.17942
+ Alpha virt. eigenvalues --    1.18570   1.18579   1.19867   1.20046   1.20061
+ Alpha virt. eigenvalues --    1.20912   1.20921   1.23686   1.23778   1.23784
+ Alpha virt. eigenvalues --    1.24673   1.25032   1.25956   1.25987   1.26632
+ Alpha virt. eigenvalues --    1.26650   1.27196   1.29846   1.29932   1.30169
+ Alpha virt. eigenvalues --    1.30685   1.30864   1.30868   1.31091   1.31893
+ Alpha virt. eigenvalues --    1.31992   1.32476   1.32559   1.32633   1.32736
+ Alpha virt. eigenvalues --    1.33089   1.33171   1.33549   1.34190   1.34289
+ Alpha virt. eigenvalues --    1.35314   1.35335   1.35952   1.36101   1.36138
+ Alpha virt. eigenvalues --    1.36332   1.36636   1.36641   1.38118   1.38161
+ Alpha virt. eigenvalues --    1.38204   1.39556   1.40291   1.40303   1.40439
+ Alpha virt. eigenvalues --    1.40452   1.40453   1.40881   1.41890   1.42455
+ Alpha virt. eigenvalues --    1.42491   1.42721   1.42767   1.42778   1.43056
+ Alpha virt. eigenvalues --    1.43671   1.43716   1.46834   1.46848   1.47394
+ Alpha virt. eigenvalues --    1.47941   1.49029   1.49038   1.49864   1.49868
+ Alpha virt. eigenvalues --    1.49927   1.49931   1.49933   1.50213   1.50940
+ Alpha virt. eigenvalues --    1.50965   1.51245   1.51738   1.51825   1.52506
+ Alpha virt. eigenvalues --    1.53100   1.53184   1.53191   1.55972   1.55982
+ Alpha virt. eigenvalues --    1.56275   1.56283   1.56284   1.57069   1.57261
+ Alpha virt. eigenvalues --    1.57262   1.57265   1.58907   1.58940   1.59011
+ Alpha virt. eigenvalues --    1.59015   1.59016   1.59387   1.59855   1.59862
+ Alpha virt. eigenvalues --    1.60706   1.60721   1.60722   1.61342   1.61342
+ Alpha virt. eigenvalues --    1.61343   1.64866   1.65336   1.65336   1.66190
+ Alpha virt. eigenvalues --    1.67336   1.67378   1.69224   1.69243   1.69247
+ Alpha virt. eigenvalues --    1.69262   1.69324   1.71920   1.72492   1.72919
+ Alpha virt. eigenvalues --    1.73058   1.73485   1.73545   1.74176   1.76060
+ Alpha virt. eigenvalues --    1.76090   1.76091   1.78626   1.78882   1.78883
+ Alpha virt. eigenvalues --    1.79491   1.79521   1.79523   1.79863   1.81288
+ Alpha virt. eigenvalues --    1.81290   1.81684   1.83220   1.83255   1.83605
+ Alpha virt. eigenvalues --    1.83616   1.84487   1.84504   1.85036   1.85450
+ Alpha virt. eigenvalues --    1.85514   1.85521   1.85570   1.85579   1.86816
+ Alpha virt. eigenvalues --    1.86824   1.87389   1.87666   1.87948   1.87959
+ Alpha virt. eigenvalues --    1.89161   1.89479   1.89488   1.91261   1.91267
+ Alpha virt. eigenvalues --    1.91504   1.91610   1.91618   1.91697   1.92804
+ Alpha virt. eigenvalues --    1.92810   1.93265   1.94022   1.94022   1.94055
+ Alpha virt. eigenvalues --    1.94538   1.94625   1.94628   1.95643   1.95645
+ Alpha virt. eigenvalues --    1.96330   1.96797   1.97222   1.97227   1.97783
+ Alpha virt. eigenvalues --    1.97872   1.97873   1.98443   1.98665   1.98667
+ Alpha virt. eigenvalues --    2.00588   2.01463   2.01836   2.02496   2.02718
+ Alpha virt. eigenvalues --    2.02923   2.04545   2.04628   2.04818   2.04827
+ Alpha virt. eigenvalues --    2.04848   2.05005   2.05349   2.06223   2.06223
+ Alpha virt. eigenvalues --    2.06228   2.07622   2.07647   2.09331   2.11130
+ Alpha virt. eigenvalues --    2.11164   2.12113   2.12137   2.12214   2.13758
+ Alpha virt. eigenvalues --    2.14351   2.14539   2.15037   2.15163   2.15506
+ Alpha virt. eigenvalues --    2.15764   2.15859   2.16064   2.16227   2.17598
+ Alpha virt. eigenvalues --    2.17599   2.17602   2.18144   2.20246   2.20247
+ Alpha virt. eigenvalues --    2.20299   2.21503   2.22132   2.22212   2.22427
+ Alpha virt. eigenvalues --    2.22499   2.23313   2.23576   2.23677   2.24450
+ Alpha virt. eigenvalues --    2.24956   2.24957   2.25540   2.25558   2.26218
+ Alpha virt. eigenvalues --    2.26526   2.26575   2.26800   2.27604   2.28905
+ Alpha virt. eigenvalues --    2.28931   2.28964   2.29605   2.29626   2.31876
+ Alpha virt. eigenvalues --    2.31895   2.32072   2.34149   2.34153   2.35363
+ Alpha virt. eigenvalues --    2.35363   2.35366   2.36398   2.36531   2.36720
+ Alpha virt. eigenvalues --    2.36721   2.36975   2.37781   2.37782   2.39448
+ Alpha virt. eigenvalues --    2.39481   2.39663   2.41249   2.41345   2.41528
+ Alpha virt. eigenvalues --    2.41748   2.42544   2.42589   2.43963   2.43988
+ Alpha virt. eigenvalues --    2.45088   2.45097   2.46560   2.47010   2.49276
+ Alpha virt. eigenvalues --    2.49306   2.50277   2.51665   2.51731   2.52198
+ Alpha virt. eigenvalues --    2.53025   2.53557   2.53563   2.53627   2.54573
+ Alpha virt. eigenvalues --    2.54577   2.54656   2.55529   2.55631   2.56955
+ Alpha virt. eigenvalues --    2.57220   2.57262   2.57380   2.57515   2.57814
+ Alpha virt. eigenvalues --    2.57877   2.58390   2.58390   2.58438   2.60747
+ Alpha virt. eigenvalues --    2.60759   2.61036   2.61956   2.61984   2.62860
+ Alpha virt. eigenvalues --    2.62870   2.63932   2.63975   2.64635   2.65410
+ Alpha virt. eigenvalues --    2.65541   2.65554   2.66590   2.66591   2.66594
+ Alpha virt. eigenvalues --    2.67750   2.68131   2.69140   2.69153   2.70365
+ Alpha virt. eigenvalues --    2.70373   2.71381   2.71641   2.71697   2.71898
+ Alpha virt. eigenvalues --    2.71909   2.72119   2.72802   2.73752   2.77644
+ Alpha virt. eigenvalues --    2.77646   2.77657   2.79362   2.79366   2.79961
+ Alpha virt. eigenvalues --    2.80921   2.80925   2.83836   2.84757   2.84764
+ Alpha virt. eigenvalues --    2.85464   2.85639   2.85653   2.88290   2.88292
+ Alpha virt. eigenvalues --    2.88306   2.90022   2.90044   2.91076   2.91904
+ Alpha virt. eigenvalues --    2.91907   2.92734   2.93634   2.93645   2.94442
+ Alpha virt. eigenvalues --    2.95328   2.95342   2.95738   2.95739   2.95739
+ Alpha virt. eigenvalues --    2.96694   2.96711   2.96987   2.99616   2.99618
+ Alpha virt. eigenvalues --    3.00945   3.03641   3.04307   3.04309   3.06812
+ Alpha virt. eigenvalues --    3.09280   3.09280   3.09304   3.11011   3.11018
+ Alpha virt. eigenvalues --    3.12954   3.17181   3.17241   3.17241   3.19591
+ Alpha virt. eigenvalues --    3.20195   3.20200   3.26101   3.26110   3.26111
+ Alpha virt. eigenvalues --    3.34720   3.40239   3.40240   3.40248   3.41599
+ Alpha virt. eigenvalues --    3.41599   3.41610   3.45386   3.45388   3.45816
+ Alpha virt. eigenvalues --    3.47304   3.47307   3.49068   3.51822   3.51826
+ Alpha virt. eigenvalues --    3.56650   3.58198   3.58199   3.58427   3.64743
+ Alpha virt. eigenvalues --    3.64743   3.64753   3.93767   3.93767   3.93768
+ Alpha virt. eigenvalues --    3.99706   3.99707   3.99765   4.00273   4.00278
+ Alpha virt. eigenvalues --    4.01840   4.02322   4.02326   4.03241   4.06125
+ Alpha virt. eigenvalues --    4.06126   4.06126   4.09084   4.10246   4.10247
+ Alpha virt. eigenvalues --    4.11586   4.11926   4.11927   4.12675   4.13153
+ Alpha virt. eigenvalues --    4.13155   4.13815   4.14003   4.14003   4.14915
+ Alpha virt. eigenvalues --    4.15068   4.15069   4.18078   4.18297   4.18298
+ Alpha virt. eigenvalues --    4.21761   4.21909   4.21911   4.27734   4.27735
+ Alpha virt. eigenvalues --    4.27833   4.32630   4.32633   4.33782   4.36687
+ Alpha virt. eigenvalues --    4.36688   4.37042   4.40080   4.40081   4.40322
+ Alpha virt. eigenvalues --    4.44222   4.44224   4.48676   4.53408   4.53410
+ Alpha virt. eigenvalues --    4.59580   4.63815   4.63819   4.67045   4.67913
+ Alpha virt. eigenvalues --    4.67915   4.80981   4.81308   4.81309   4.82856
+ Alpha virt. eigenvalues --    4.97281   4.97281   4.97282
+          Condensed to atoms (all electrons):
+ Mulliken charges:
+               1
+     1  C    0.063704
+     2  C   -0.213099
+     3  C    0.063694
+     4  C   -0.212889
+     5  C    0.063636
+     6  C   -0.213027
+     7  C   -0.127121
+     8  H    0.161930
+     9  C   -0.126951
+    10  C   -0.127039
+    11  H    0.161947
+    12  C   -0.188619
+    13  C   -0.188845
+    14  C   -0.188685
+    15  S    0.310724
+    16  S    0.310677
+    17  S    0.310645
+    18  C   -0.193873
+    19  C   -0.116777
+    20  H    0.152038
+    21  C   -0.193988
+    22  C   -0.116639
+    23  C    0.076813
+    24  H    0.152053
+    25  C   -0.193990
+    26  C   -0.116636
+    27  H    0.152062
+    28  C    0.076825
+    29  C   -0.137376
+    30  C   -0.204261
+    31  C   -0.185560
+    32  H    0.145420
+    33  C   -0.130327
+    34  H    0.146973
+    35  C   -0.204247
+    36  C   -0.130358
+    37  C    0.076802
+    38  C    0.075269
+    39  H    0.146993
+    40  C   -0.137383
+    41  H    0.145404
+    42  C   -0.204258
+    43  C   -0.130370
+    44  C   -0.137425
+    45  C    0.075281
+    46  H    0.146971
+    47  H    0.145413
+    48  C   -0.185562
+    49  C   -0.048574
+    50  C   -0.329028
+    51  H    0.161974
+    52  C    0.075279
+    53  C   -0.329002
+    54  C   -0.185551
+    55  C   -0.048591
+    56  C   -0.329034
+    57  H    0.161980
+    58  C   -0.048596
+    59  H    0.161975
+    60  S    0.319527
+    61  S    0.290909
+    62  S    0.290916
+    63  S    0.319557
+    64  S    0.290965
+    65  S    0.319528
+    66  H    0.161936
+    67  C    0.470347
+    68  C    0.470338
+    69  C    0.470338
+    70  O   -0.451686
+    71  O   -0.451681
+    72  O   -0.451684
+    73  O   -0.504885
+    74  H    0.358040
+    75  O   -0.504889
+    76  H    0.358044
+    77  O   -0.504887
+    78  H    0.358044
+    79  C    0.204275
+    80  C    0.204258
+    81  C    0.204261
+    82  C   -0.106784
+    83  C   -0.106810
+    84  C   -0.106776
+ Sum of Mulliken charges =  -0.00000
+ Mulliken charges with hydrogens summed into heavy atoms:
+               1
+     1  C    0.063704
+     2  C   -0.213099
+     3  C    0.063694
+     4  C   -0.212889
+     5  C    0.063636
+     6  C   -0.213027
+     7  C    0.034809
+     9  C    0.034985
+    10  C    0.034908
+    12  C   -0.188619
+    13  C   -0.188845
+    14  C   -0.188685
+    15  S    0.310724
+    16  S    0.310677
+    17  S    0.310645
+    18  C   -0.193873
+    19  C    0.035261
+    21  C   -0.193988
+    22  C    0.035415
+    23  C    0.076813
+    25  C   -0.193990
+    26  C    0.035426
+    28  C    0.076825
+    29  C    0.008043
+    30  C   -0.204261
+    31  C   -0.185560
+    33  C    0.016647
+    35  C   -0.204247
+    36  C    0.016635
+    37  C    0.076802
+    38  C    0.075269
+    40  C    0.008021
+    42  C   -0.204258
+    43  C    0.016601
+    44  C    0.007988
+    45  C    0.075281
+    48  C   -0.185562
+    49  C    0.113400
+    50  C   -0.329028
+    52  C    0.075279
+    53  C   -0.329002
+    54  C   -0.185551
+    55  C    0.113388
+    56  C   -0.329034
+    58  C    0.113379
+    60  S    0.319527
+    61  S    0.290909
+    62  S    0.290916
+    63  S    0.319557
+    64  S    0.290965
+    65  S    0.319528
+    67  C    0.470347
+    68  C    0.470338
+    69  C    0.470338
+    70  O   -0.451686
+    71  O   -0.451681
+    72  O   -0.451684
+    73  O   -0.146845
+    75  O   -0.146845
+    77  O   -0.146843
+    79  C    0.204275
+    80  C    0.204258
+    81  C    0.204261
+    82  C   -0.106784
+    83  C   -0.106810
+    84  C   -0.106776
+ Electronic spatial extent (au):  <R**2>=         178667.9453
+ Charge=             -0.0000 electrons
+ Dipole moment (field-independent basis, Debye):
+    X=             -0.0018    Y=              0.0006    Z=             -0.2017  Tot=              0.2017
+ Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=           -462.5466   YY=           -462.4211   ZZ=           -446.1654
+   XY=              0.0610   XZ=              2.0946   YZ=              6.0502
+ Traceless Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=             -5.5023   YY=             -5.3767   ZZ=             10.8790
+   XY=              0.0610   XZ=              2.0946   YZ=              6.0502
+ Octapole moment (field-independent basis, Debye-Ang**2):
+  XXX=           -378.9203  YYY=            686.9105  ZZZ=             -5.1218  XYY=            379.5917
+  XXY=           -686.8096  XXZ=            -37.2509  XZZ=             -0.5245  YZZ=             -0.1374
+  YYZ=            -19.2410  XYZ=             52.4655
+ Hexadecapole moment (field-independent basis, Debye-Ang**3):
+ XXXX=        -120827.2722 YYYY=        -120742.5763 ZZZZ=           -557.4791 XXXY=             14.7880
+ XXXZ=           1245.1801 YYYX=              3.3277 YYYZ=           1343.3276 ZZZX=            -45.2416
+ ZZZY=             -5.7438 XXYY=         -40259.9444 XXZZ=         -20444.2541 YYZZ=         -20441.6030
+ XXYZ=            194.0631 YYXZ=            155.4318 ZZXY=             -7.1770
+ N-N= 9.291771933407D+03 E-N=-3.268233598314D+04  KE= 5.957425545952D+03
+  Exact polarizability:    1477.093       0.220    1477.221     -12.676      22.207     245.543
+ Approx polarizability:    1491.940       0.085    1492.849     -27.397      38.723     375.127
+ No NMR shielding tensors so no spin-rotation constants.
+ Leave Link  601 at Tue Sep  8 05:50:20 2026, MaxMem= 10737418240 cpu:              20.3 elap:               0.6
+ (Enter /arf/sw/apps/gaussian/avx2/g16/l9999.exe)
+
+ ----------------------------------------------------------------------
+
+ Electric dipole moment (input orientation):
+ (Debye = 10**-18 statcoulomb cm , SI units = C m)
+                  (au)            (Debye)         (10**-30 SI)
+   Tot        0.793630D-01      0.201721D+00      0.672868D+00
+   x         -0.718718D-03     -0.182680D-02     -0.609354D-02
+   y          0.220019D-03      0.559233D-03      0.186540D-02
+   z         -0.793594D-01     -0.201712D+00     -0.672837D+00
+
+ Dipole polarizability, Alpha (input orientation).
+ (esu units = cm**3 , SI units = C**2 m**2 J**-1)
+ Alpha(0;0):
+               (au)            (10**-24 esu)      (10**-40 SI)
+   iso        0.106662D+04      0.158057D+03      0.175862D+03
+   aniso      0.123241D+04      0.182624D+03      0.203197D+03
+   xx         0.147709D+04      0.218883D+03      0.243540D+03
+   yx         0.219825D+00      0.325747D-01      0.362442D-01
+   yy         0.147722D+04      0.218902D+03      0.243561D+03
+   zx        -0.126762D+02     -0.187842D+01     -0.209002D+01
+   zy         0.222070D+02      0.329073D+01      0.366143D+01
+   zz         0.245543D+03      0.363857D+02      0.404845D+02
+
+ First dipole hyperpolarizability, Beta (input orientation).
+ ||, _|_  parallel and perpendicular components, (z) with respect to z axis,
+ vector components x,y,z.  Values do not include the 1/n! factor of 1/2.
+ (esu units = statvolt**-1 cm**4 , SI units = C**3 m**3 J**-2)
+ Beta(0;0,0):
+               (au)            (10**-30 esu)      (10**-50 SI)
+   || (z)    -0.462391D+02     -0.399470D+00     -0.148259D+00
+   _|_(z)    -0.154130D+02     -0.133157D+00     -0.494197D-01
+   x          0.225602D+02      0.194902D+00      0.723360D-01
+   y         -0.991359D+01     -0.856457D-01     -0.317866D-01
+   z         -0.231195D+03     -0.199735D+01     -0.741296D+00
+   ||         0.465010D+02      0.401732D+00      0.149099D+00
+   xxx       -0.620835D+04     -0.536353D+02     -0.199062D+02
+   xxy        0.833670D+04      0.720226D+02      0.267305D+02
+   yxy        0.621621D+04      0.537032D+02      0.199314D+02
+   yyy       -0.834037D+04     -0.720543D+02     -0.267422D+02
+   xxz       -0.526808D+02     -0.455121D+00     -0.168914D+00
+   yxz        0.133316D+02      0.115175D+00      0.427460D-01
+   yyz       -0.242072D+02     -0.209131D+00     -0.776170D-01
+   zxz       -0.342470D+00     -0.295868D-02     -0.109808D-02
+   zyz        0.364082D+00      0.314539D-02      0.116738D-02
+   zzz       -0.177159D+00     -0.153052D-02     -0.568036D-03
+
+ ----------------------------------------------------------------------
+
+ Dipole orientation:
+     6         -0.50617573          2.64501668         -0.09165702
+     6         -2.49651315          0.85718656         -0.06309807
+     6         -2.04194834         -1.76382243         -0.02827501
+     6          0.50173268         -2.59345784         -0.01693595
+     6          2.54440023         -0.88922308         -0.03999960
+     6          1.99110978          1.72820386         -0.07882835
+     6         -0.60262583          5.33869991         -0.12441792
+     1         -2.34821544          6.41256579         -0.11367069
+     6         -4.32678289         -3.19397196          0.00004314
+     6          4.92565553         -2.15238723         -0.02836499
+     1          6.72810982         -1.17772102         -0.06777271
+     6          1.73394943          6.45718922         -0.13855631
+     6         -6.46364451         -1.72960383         -0.01327601
+     6          4.72626322         -4.73500646          0.00389855
+    16         -5.71489477          1.50563373         -0.07909898
+    16          4.16196765          4.19074383         -0.12681254
+    16          1.54961861         -5.70444911          0.03737762
+     6          2.33908315          9.11799127         -0.16147496
+     6          4.65022978         10.23792416          0.14412893
+     1          6.37257569          9.17590481          0.47150669
+     6          6.72850952         -6.58909294          0.01286707
+     6          6.54093012         -9.15129664         -0.28524908
+     6          8.91356030        -10.43763948         -0.18740821
+     1          4.75743434        -10.11306813         -0.59454505
+     6         -9.07074292         -2.53519408          0.01736872
+     6        -11.19035069         -1.08909429          0.34127898
+     1        -11.12553458          0.93707092          0.64454620
+     6        -13.49290144         -2.49900024          0.27929289
+     6        -15.97276857         -1.61640968          0.55364694
+     6        -13.04516332         -5.13126167         -0.10745886
+     6        -17.92453536         -3.36396067          0.43187912
+     1        -16.33919899          0.37971446          0.85205682
+     6        -14.98640355         -6.87877536         -0.22877029
+     1        -14.62086032         -8.87562316         -0.52372878
+     6          2.07683525         13.85436271         -0.38441352
+     6          1.53350671         16.40602147         -0.55953780
+     6          4.57979228         12.93506143          0.02658407
+     6          3.54094651         18.12366027         -0.31927113
+     1         -0.37816146         17.08096061         -0.87259052
+     6          6.58299918         14.64739575          0.26959866
+     1          8.49453078         13.97364432          0.58572404
+     6         10.96424733         -8.72789299          0.20029645
+     6         13.44768929         -9.53158963          0.35311361
+     6          9.39388965        -13.02888818         -0.42985278
+     6         13.93049681        -12.12913282          0.11345908
+     1         14.99031680         -8.21206923          0.64839753
+     1          7.85237201        -14.34884909         -0.72862278
+     6         11.88268150        -13.84169023         -0.27662229
+     6         16.30390155        -13.40173761          0.20436648
+     6         16.10655914        -15.96877390         -0.10003352
+     1         18.10401959        -12.46639796          0.48422698
+     6        -17.47304453         -5.99514632          0.04257317
+     6        -21.88297766         -5.95508110          0.31578658
+     6          6.04488442         17.20821475          0.09402380
+     6          3.45837038         20.81468811         -0.43059447
+     6          5.77869364         21.92842382         -0.11916786
+     1          1.75073537         21.90468398         -0.72976783
+     6        -19.76418805         -7.41232449         -0.01351859
+     1        -19.85989180         -9.43957863         -0.28681224
+    16        -21.15052261         -2.72693314          0.71584449
+    16         -9.81086294         -5.75490857         -0.40188899
+    16          9.88215913         -5.61308156          0.45119547
+    16         12.94929367        -16.95575277         -0.51838772
+    16         -0.07912783         11.35897823         -0.63130445
+    16          8.20811069         19.68962731          0.33161816
+     1         -4.38396223         -5.24193997          0.05426461
+     6         21.89257636        -20.99215665         -0.09246603
+     6        -29.12803675         -8.44749373          0.41273724
+     6          7.24001100         29.45000112         -0.17213459
+     8         24.06914165        -20.33535077          0.19239980
+     8          5.58563694         31.00522817         -0.47918800
+     8        -29.65322458        -10.66113020          0.14077333
+     8          9.69283251         30.04350286          0.17761028
+     1          9.77362007         31.87532658          0.12315061
+     8         21.17806167        -23.41417778         -0.43036352
+     1         22.72502336        -24.39918722         -0.38866183
+     8        -30.86199601         -6.61524496          0.76929657
+     1        -32.48967107         -7.46108472          0.75185012
+     6        -24.40187403         -6.77718956          0.35555256
+     6          6.32516836         24.52139152         -0.13108663
+     6         18.07981325        -17.73753994         -0.10357410
+     6         19.76915486        -19.29602287         -0.11154989
+     6        -26.59653990         -7.45887257          0.39498818
+     6          6.83130968         26.76339745         -0.13618287
+
+ Electric dipole moment (dipole orientation):
+ (Debye = 10**-18 statcoulomb cm , SI units = C m)
+                  (au)            (Debye)         (10**-30 SI)
+   Tot        0.793630D-01      0.201721D+00      0.672868D+00
+   x          0.000000D+00      0.000000D+00      0.000000D+00
+   y          0.000000D+00      0.000000D+00      0.000000D+00
+   z          0.793630D-01      0.201721D+00      0.672868D+00
+
+ Dipole polarizability, Alpha (dipole orientation).
+ (esu units = cm**3 , SI units = C**2 m**2 J**-1)
+ Alpha(0;0):
+               (au)            (10**-24 esu)      (10**-40 SI)
+   iso        0.106662D+04      0.158057D+03      0.175862D+03
+   aniso      0.123241D+04      0.182624D+03      0.203197D+03
+   xx         0.147722D+04      0.218902D+03      0.243561D+03
+   yx        -0.144903D-01     -0.214724D-02     -0.238913D-02
+   yy         0.147733D+04      0.218918D+03      0.243580D+03
+   zx         0.152131D+01      0.225435D+00      0.250830D+00
+   zy         0.187928D+02      0.278480D+01      0.309851D+01
+   zz         0.245300D+03      0.363498D+02      0.404446D+02
+
+ First dipole hyperpolarizability, Beta (dipole orientation).
+ ||, _|_  parallel and perpendicular components, (z) with respect to z axis,
+ vector components x,y,z.  Values do not include the 1/n! factor of 1/2.
+ (esu units = statvolt**-1 cm**4 , SI units = C**3 m**3 J**-2)
+ Beta(0;0,0):
+               (au)            (10**-30 esu)      (10**-50 SI)
+   || (z)     0.461907D+02      0.399051D+00      0.148104D+00
+   _|_(z)     0.153969D+02      0.133017D+00      0.493680D-01
+   x          0.246528D+02      0.212981D+00      0.790459D-01
+   y          0.105542D+02      0.911802D-01      0.338406D-01
+   z          0.230953D+03      0.199526D+01      0.740520D+00
+   ||         0.465010D+02      0.401732D+00      0.149099D+00
+   xxx       -0.620584D+04     -0.536136D+02     -0.198982D+02
+   xxy       -0.833567D+04     -0.720137D+02     -0.267272D+02
+   yxy        0.621631D+04      0.537041D+02      0.199317D+02
+   yyy        0.834024D+04      0.720532D+02      0.267418D+02
+   xxz        0.131986D+03      0.114025D+01      0.423194D+00
+   yxz        0.715840D+02      0.618430D+00      0.229524D+00
+   yyz       -0.552150D+02     -0.477014D+00     -0.177039D+00
+   zxz       -0.224864D+01     -0.194265D-01     -0.720995D-02
+   zyz       -0.104664D+01     -0.904213D-02     -0.335590D-02
+   zzz        0.213815D+00      0.184720D-02      0.685569D-03
+
+ ----------------------------------------------------------------------
+ Unable to Open any file for archive entry.
+ 1\1\GINC-ORFOZ312\SP\RM062X\6-31G(d,p)\C51H18O6S9\PINARS\08-Sep-2026\0
+ \\#p M062X/6-31G(d,p) Polar Int=UltraFine SCF=(Tight,XQC,MaxCycle=512)
+  NoSymm\\M22 static first hyperpolarizability - M06-2X functional vali
+ dation\\0,1\C,0,-0.267424,-1.399815,0.047046\C,0,-1.320747,-0.453711,0
+ .044095\C,0,-1.080361,0.933316,0.027335\C,0,0.265593,1.372372,0.010362
+ \C,0,1.346581,0.470513,0.010277\C,0,1.053973,-0.914625,0.029635\C,0,-0
+ .318322,-2.825294,0.060892\H,0,-1.242069,-3.393553,0.061995\C,0,-2.289
+ 52,1.690142,0.025398\C,0,2.606588,1.138981,-0.005438\H,0,3.560549,0.62
+ 3166,0.005347\C,0,0.91815,-3.417176,0.055535\C,0,-3.420198,0.915201,0.
+ 040538\C,0,2.500941,2.505685,-0.017766\S,0,-3.023699,-0.796898,0.06703
+ 4\S,0,2.202908,-2.217796,0.04101\S,0,0.819848,3.018718,-0.018836\C,0,1
+ .238452,-4.825236,0.060859\C,0,2.459936,-5.417413,-0.113571\H,0,3.3697
+ 63,-4.854927,-0.2935\C,0,3.56041,3.486848,-0.029387\C,0,3.462597,4.842
+ 264,0.13302\C,0,4.717627,5.523124,0.071764\H,0,2.520339,5.350744,0.306
+ 643\C,0,-4.7999,1.341527,0.037998\C,0,-5.923064,0.576748,-0.125364\H,0
+ ,-5.890233,-0.495003,-0.289122\C,0,-7.141165,1.322729,-0.079461\C,0,-8
+ .454721,0.85607,-0.214047\C,0,-6.902371,2.715092,0.126906\C,0,-9.48691
+ 4,1.780639,-0.137696\H,0,-8.650063,-0.199794,-0.373124\C,0,-7.928996,3
+ .639642,0.202965\H,0,-7.73414,4.695894,0.360221\C,0,1.100719,-7.331935
+ ,0.173136\C,0,0.814036,-8.68247,0.264664\C,0,2.423209,-6.844844,-0.054
+ 991\C,0,1.875121,-9.591036,0.125386\H,0,-0.196038,-9.040103,0.438488\C
+ ,0,3.482041,-7.750599,-0.195695\H,0,4.492028,-7.39359,-0.371146\C,0,5.
+ 80089,4.618951,-0.145727\C,0,7.11429,5.044488,-0.237313\C,0,4.972975,6
+ .893996,0.201554\C,0,7.370936,6.418695,-0.109002\H,0,7.929156,4.346674
+ ,-0.402892\H,0,4.158713,7.592038,0.368973\C,0,6.289204,7.324352,0.1097
+ 37\C,0,8.626409,7.092275,-0.166613\C,0,8.52346,8.450239,-0.000827\H,0,
+ 9.577604,6.597739,-0.324701\C,0,-9.246122,3.172429,0.070003\C,0,-11.58
+ 0972,3.151599,-0.053494\C,0,3.198119,-9.105982,-0.103967\C,0,1.831941,
+ -11.015225,0.180741\C,0,3.058253,-11.604114,0.003195\H,0,0.929763,-11.
+ 592474,0.345634\C,0,-10.458215,3.922267,0.112743\H,0,-10.507534,4.9946
+ 38,0.26079\S,0,-11.195328,1.443935,-0.273432\S,0,-5.189508,3.0447,0.26
+ 812\S,0,5.227074,2.971031,-0.277875\S,0,6.854787,8.971889,0.237125\S,0
+ ,-0.038921,-6.011816,0.317772\S,0,4.341647,-10.418721,-0.243698\H,0,-2
+ .320023,2.773955,-0.000015\C,0,11.58516,11.108538,-0.02519\C,0,-15.415
+ 183,4.470616,-0.066419\C,0,3.831721,-15.584414,0.013185\O,0,12.735532,
+ 10.761405,-0.187322\O,0,2.957761,-16.407863,0.18131\O,0,-15.691771,5.6
+ 41615,0.083256\O,0,5.127965,-15.897951,-0.184509\H,0,5.170963,-16.8673
+ 86,-0.158766\O,0,11.208706,12.389711,0.160587\H,0,12.027096,12.911025,
+ 0.132552\O,0,-16.334438,3.501547,-0.249472\H,0,-17.195642,3.949108,-0.
+ 231199\C,0,-12.914045,3.58668,-0.061259\C,0,3.347463,-12.976262,0.0030
+ 79\C,0,9.567647,9.386234,-0.005815\C,0,10.46162,10.210944,-0.007404\C,
+ 0,-14.075549,3.947453,-0.070609\C,0,3.6153,-14.16268,0.000061\\Version
+ =ES64L-G16RevC.02\HF=-5988.0474503\RMSD=2.447e-09\Dipole=-0.0007187,0.
+ 00022,-0.0793594\Polar=1477.092945,0.2198249,1477.2209963,-12.676185,2
+ 2.2069674,245.5425975\HyperPolar=-6208.3507898,8336.6978353,6216.21331
+ 42,-8340.3664482,-52.6807924,13.3316207,-24.2071993,-0.3424702,0.36408
+ 23,-0.1771589\Quadrupole=-4.0907971,-3.9974715,8.0882686,0.045315,1.55
+ 72566,4.4981658\PG=C01 [X(C51H18O6S9)]\\@
+ The archive entry for this job was punched.
+
+
+ 10 WHATSOEVER THY HAND FINDETH TO DO, DO IT WITH THY  
+ MIGHT. FOR THERE IS NO WORK, NOR DEVICE, NOR KNOWLEDGE, NOR  
+ WISDOM, IN THE GRAVE, WHITHER THOU GOEST.                    
+ 11 I RETURNED AND SAW UNDER THE SUN, THAT THE RACE IS NOT TO 
+ THE SWIFT, NOR THE BATTLE TO THE STRONG, NEITHER YET BREAD TO
+ THE WISE, NOR YET RICHES TO MEN OF UNDERSTANDING, NOR YET    
+ FAVOR TO MEN OF SKILL. BUT TIME AND CHANCE HAPPEN TO THEM ALL.
+ 12 FOR MAN ALSO KNOWETH NOT HIS TIME. AS THE FISHES   
+ THAT ARE TAKEN IN AN EVIL NET, AND AS THE BIRDS THAT ARE     
+ CAUGHT IN THE SNARE. SO ARE THE SONS OF MEN SNARED IN AN EVIL
+ TIME, WHEN IT FALLETH SUDDENLY UPON THEM.
+                                         ECCLESIASTES 9
+ Job cpu time:       0 days  1 hours 52 minutes  3.1 seconds.
+ Elapsed time:       0 days  0 hours  2 minutes 19.3 seconds.
+ File lengths (MBytes):  RWF=    808 Int=      0 D2E=      0 Chk=     82 Scr=      1
+ Normal termination of Gaussian 16 at Tue Sep  8 05:50:20 2026.

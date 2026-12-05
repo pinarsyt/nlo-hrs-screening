@@ -1,0 +1,172 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 06: figure output formats and marker sizing}}
+
+\begin{document}
+
+\studyheader{06}{Figure output formats and marker sizing}{claim C9}
+
+The study redraws all sixteen figures into a temporary directory, counts the files
+written per figure, reads the resolution back out of each PNG and the compression tag
+out of each TIFF, and records the marker-size argument of every scatter call made while
+drawing. The deposited figures under \texttt{results/figures/} are not touched.
+
+It validates claim C9 (each figure is written as a 600\,dpi PNG, an LZW-compressed TIFF
+and editable PDF and SVG versions, and scatter plots use a single marker size so that
+point area never encodes a second variable).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+Every figure the pipeline draws is written in all four formats at the stated resolution
+and compression, and no scatter plot encodes a variable in the area of its markers.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item the number of figures written differs from the number of stems declared;
+  \item any figure is missing one of its four formats;
+  \item any PNG is written at a resolution other than 600\,dpi;
+  \item any TIFF carries a compression tag other than 5, which is LZW;
+  \item any scatter call passes a per-point array as the marker size, which would let
+        point area carry a second variable;
+  \item any scatter call passes no size at all, which would leave the marker at the
+        library default rather than at the figure's own constant;
+  \item a scalar marker size reaches a scatter call that is not one of the three named
+        constants.
+\end{itemize}
+
+\subsection*{Expectation}
+
+Sixteen figures, four files each, 600\,dpi, LZW, and no array-valued marker size.
+
+\subsection*{Finding}
+
+Sixteen stems declared and sixteen written, 64 files in total, none missing. Every PNG
+reads back as 600 by 600\,dpi and every TIFF carries compression tag 5. Of the 81
+scatter calls made while drawing, none passes an array and none omits the size; the
+three distinct scalar values are 29 and 38 square points, the single-column and
+wide-figure marker constants, and 70 square points, the open ring drawn around a
+called-out marker.
+
+\section{Inputs and command}
+
+The study reads one processed table,
+\texttt{data/processed/\allowbreak master\_molecular\_descriptors.csv}, redraws the
+sixteen figures from it into a temporary directory, and removes that directory when it
+exits. Nothing under \texttt{results/figures/} is written.
+
+\begin{invocation}
+python case_studies/06_figure_output_formats/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 06: figure output formats and marker sizing
+
+figure stems declared                  16
+figure stems written                   16
+files written per stem                 4
+files written in total                 64
+stems missing one of the four formats  0
+
+PNG resolutions found (dpi)            [(600, 600)]
+TIFF compression tags found            [5] (5 is LZW)
+
+marker sizing across every scatter call made while drawing
+  scatter calls recorded               81
+  calls passing a per-point array      0
+  calls passing no size at all         0
+  distinct scalar sizes used (points^2) [29.0, 38.0, 70.0]
+  single-column marker constant        29
+  wide-figure marker constant          38
+  call-out ring constant               70
+
+figure stems
+  dynamic_static_vs_1064
+  main_correlation_heatmap
+  main_extension_alpha
+  main_extension_gap
+  main_family_boxplot
+  main_frequency_enhancement
+  main_gap_beta
+  main_geometry_map
+  main_hrs_amplitude_vs_depolarization
+  main_mu_beta
+  main_rank_vector_vs_hrs
+  main_static_beta_cross_method
+  main_static_vector_functional_comparison
+  si_pca
+  si_plane_rmsd_beta
+  si_thickness_mu
+\end{report}
+
+\section{Interpretation}
+
+The marker-size check is the part of this study that measures rather than counts.
+Point area is the channel through which a scatter plot most easily acquires an unstated
+third variable, and the claim that it does not is a claim about every call site, not
+about the appearance of the result. Recording the argument at the call site covers all
+81 calls across the sixteen figures, including the ones in panels that are drawn once;
+reading it back out of a rendered file would not distinguish a scalar from an array that
+happens to be constant.
+
+Three distinct sizes are used, and the third needs its name said out loud: the 70
+square-point ring is drawn around a marker that carries a leader line to its label in
+the two panels where the cluster is too dense for a radial label search. It is a
+constant, it is not derived from any column, and it marks the target of a line rather
+than a value. A reader comparing two ringed points is comparing the markers inside the
+rings, which are drawn at the same size as every other marker in the panel.
+
+The format inventory is a weaker statement and is reported as such: it establishes that
+the four files exist with the right resolution and compression, not that their contents
+are correct. The resolution has to be compared on the rounded value because the PNG
+pHYs chunk stores pixels per metre as an integer, which reads back as 599.9988\,dpi.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  fastest run & 39.6\,s \\
+  slowest run & 66.7\,s \\
+  \bottomrule
+\end{tabularx}
+
+Three runs on the same machine, which is a laptop whose clock throttles under load; the
+figure drawing is single-threaded. The study is the figure-drawing stage of the
+pipeline; the 64 files are written to a temporary directory and removed when it exits.
+
+\subsection*{Reproducibility assessment}
+
+The counts, the resolution and the compression tag are deterministic. The figure files
+themselves are not byte-reproducible between runs: Matplotlib writes a creation
+timestamp into the PDF and random element identifiers into the SVG. The study therefore
+reports the properties of the files rather than their checksums.
+
+\end{document}

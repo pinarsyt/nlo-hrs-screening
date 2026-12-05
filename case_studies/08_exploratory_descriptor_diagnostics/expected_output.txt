@@ -1,0 +1,43 @@
+Study 08: exploratory descriptor diagnostics on the reference level
+
+molecules                              30
+families                               3
+scopes reported                        4: M1-M30, M1-M10, M11-M20, M21-M30
+
+ridge regression of log10(beta_vec) on six standardized descriptors
+  features                             Eg_eV, mu_D, alpha_iso_au, lambda_max_nm, fmax, plane_RMSD_A
+  penalty alpha                        10
+  leave-one-out MAE (log10 units)      0.52166
+  leave-one-out Q2                     0.59888
+  predicted R2                         0.59989
+
+principal components of gap, dipole and optical descriptors
+  variance explained (per cent)        74.2, 20.4
+
+rank association of each predictor with each response, pooled and per family
+  rows in the table                    96
+  p values adjusted for multiplicity   no
+
+  orbital gap against static HRS
+    M1-M30, pooled         (n = 30)   rho = -0.930, p = 1.05e-13
+    M1-M10                 (n = 10)   rho = -0.370, p = 2.93e-01
+    M11-M20                (n = 10)   rho = -0.976, p = 1.47e-06
+    M21-M30                (n = 10)   rho = -0.564, p = 8.97e-02
+    spread across families               0.606
+    families whose sign differs from the pooled one  0
+
+  permanent dipole against static vector
+    M1-M30, pooled         (n = 30)   rho = +0.762, p = 9.83e-07
+    M1-M10                 (n = 10)   rho = +0.815, p = 4.11e-03
+    M11-M20                (n = 10)   rho = +0.382, p = 2.76e-01
+    M21-M30                (n = 10)   rho = +0.794, p = 6.10e-03
+    spread across families               0.433
+    families whose sign differs from the pooled one  0
+
+  permanent dipole against static HRS
+    M1-M30, pooled         (n = 30)   rho = +0.560, p = 1.30e-03
+    M1-M10                 (n = 10)   rho = +0.547, p = 1.02e-01
+    M11-M20                (n = 10)   rho = +0.200, p = 5.80e-01
+    M21-M30                (n = 10)   rho = -0.648, p = 4.25e-02
+    spread across families               1.196
+    families whose sign differs from the pooled one  1

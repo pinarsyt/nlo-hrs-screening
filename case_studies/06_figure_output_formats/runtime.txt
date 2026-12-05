@@ -1,0 +1,21 @@
+Machine
+  CPU            Intel64 Family 6 Model 154 Stepping 3, 16 logical cores
+  RAM            7.7 GB
+  GPU            none; the study is CPU only
+  OS             Windows 11, build 26300
+  Python         3.13.12, 64-bit
+  Environment    requirements.lock.txt
+
+Wall-clock time
+  fastest run    39.6 s
+  slowest run    66.7 s
+  three runs on the same machine, which is a laptop whose clock throttles under load;
+  the figure drawing is single-threaded
+  the study is the figure-drawing stage of the pipeline; the 64 files are written to a
+  temporary directory and removed when it exits
+
+Reproducibility assessment
+  The counts, the resolution and the compression tag are deterministic. The figure
+  files themselves are not byte-reproducible between runs: Matplotlib writes a creation
+  timestamp into the PDF and random element identifiers into the SVG. The study
+  therefore reports the properties of the files rather than their checksums.

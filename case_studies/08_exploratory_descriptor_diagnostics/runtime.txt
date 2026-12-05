@@ -1,0 +1,18 @@
+Machine
+  CPU            Intel64 Family 6 Model 154 Stepping 3, 16 logical cores
+  RAM            7.7 GB
+  GPU            none; the study is CPU only
+  OS             Windows 11, build 26300
+  Python         3.13.12, 64-bit
+  Environment    requirements.lock.txt
+
+Wall-clock time
+  first run      3.2 s
+  repeated run   3.7 s
+  thirty leave-one-out fits of a six-feature ridge, plus 96 rank correlations
+
+Reproducibility assessment
+  The ridge fit is deterministic: the leave-one-out split is exhaustive rather than
+  sampled, and the solver is a closed-form ridge, so no seed is involved. The report
+  rounds to five decimals, which is well inside the agreement of the linear-algebra
+  backends the lock file permits.

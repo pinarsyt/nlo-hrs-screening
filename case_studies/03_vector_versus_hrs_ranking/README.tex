@@ -1,0 +1,157 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 03: ranking of the library by vector contraction and
+by HRS amplitude}}
+
+\begin{document}
+
+\studyheader{03}{Ranking of the library by vector contraction\\ and by HRS amplitude}{claim C6}
+
+The study ranks the 30 molecules by both response measures, in the static limit and at
+the 1064\,nm fundamental, and reports where the two orders disagree: the leading three
+molecules of each, their rank correlation, the largest rank shift in the library, and
+the depolarization ratio that separates the two shortlists.
+
+It validates claim C6 (the vector contraction and the hyper-Rayleigh amplitude do not
+order the library the same way, so the choice of response measure changes which
+candidates reach a shortlist).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+The two reductions of the same hyperpolarizability tensor, the contracted vector
+Gaussian prints and the hyper-Rayleigh amplitude obtained from the full Cartesian
+tensor, rank the library differently, in the static limit and at the fundamental alike.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item the two measures lead with the same molecule, in the static limit or at
+        1064\,nm;
+  \item their leading three molecules coincide as a set;
+  \item their rank correlation is 1, which would make the two measures interchangeable
+        as orderings;
+  \item no molecule changes rank between the two measures.
+\end{itemize}
+
+\subsection*{Expectation}
+
+The two measures are positively correlated but not perfectly, and the leading
+candidates differ.
+
+\subsection*{Finding}
+
+The static shortlists share no member: the vector contraction leads with M25, M24, M26
+and the HRS amplitude with M27, M12, M28. At the fundamental the vector leads with the
+same three and the amplitude with M27, M28, M12. The rank correlation between the two
+measures is $\rho = 0.7442$ in the static limit ($p = \ee{2.43}{-6}$) and
+$\rho = 0.7758$ at 1064\,nm ($p = \ee{4.76}{-7}$). The largest static rank shift is M22,
+which the vector places 18th and the amplitude 4th, a shift of 14 places.
+
+\section{Inputs and command}
+
+The study reads one processed table, \texttt{data/processed/\allowbreak
+master\_molecular\_descriptors.csv}, which carries both response measures of all 30
+molecules in the static limit and at the fundamental.
+
+\begin{invocation}
+python case_studies/03_vector_versus_hrs_ranking/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 03: ranking of the library by vector contraction and by HRS amplitude
+
+molecules ranked                       30
+
+leading 3 by static vector contraction    M25, M24, M26
+leading 3 by static HRS amplitude         M27, M12, M28
+leading 3 by 1064 nm vector contraction   M25, M24, M26
+leading 3 by 1064 nm HRS amplitude        M27, M28, M12
+molecules common to both static shortlists  0/3
+
+rank agreement between the two measures (Spearman)
+  static limit                         rho = 0.7442, p = 2.43e-06
+  1064 nm fundamental                  rho = 0.7758, p = 4.76e-07
+
+largest static rank shift between the measures
+  molecule                             M22
+  vector rank                          18
+  HRS rank                             4
+  shift (HRS minus vector)             -14
+
+depolarization ratio of the static tensor
+  molecules inside 1.500-1.512        27/30
+  molecules outside the band           M24, M25, M26
+    M24  DR = 2.282864, vector rank  2, HRS rank 10
+    M25  DR = 2.259320, vector rank  1, HRS rank  8
+    M26  DR = 2.735814, vector rank  3, HRS rank 16
+\end{report}
+
+\section{Interpretation}
+
+Zero overlap between the two leading-three sets is a stronger result than the rank
+correlation alone suggests. A coefficient of 0.744 over 30 molecules describes a
+library that the two measures broadly agree about; the disagreement is concentrated
+exactly where a screening study reads, at the top.
+
+The depolarization ratio explains the split. Twenty-seven of the thirty molecules sit
+in the band 1.500 to 1.512, which is the planar octupolar limit of $3/2$ that study 02
+reproduces analytically; their response is carried by the octupolar part of the tensor,
+which the vector contraction is blind to because the three single-index traces of a
+purely octupolar tensor vanish. The three molecules outside that band, M24 at 2.283,
+M25 at 2.259 and M26 at 2.736, are the three the vector ranks first, second and third,
+and the amplitude ranks 10th, 8th and 16th. The vector shortlist is therefore a
+shortlist of the most dipolar molecules in the library, not of the strongest
+second-harmonic scatterers.
+
+For a reader choosing candidates, the consequence is that the measure has to be chosen
+to match the measurement. A hyper-Rayleigh scattering experiment on an isotropic
+solution measures the amplitude, so M27, M12 and M28 are its candidates; an
+electric-field-induced second-harmonic measurement on a poled film responds to the
+vector part, so M25, M24 and M26 are its candidates. Reporting one and claiming the
+other would misdirect the synthesis.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 2.6\,s \\
+  repeated run & 3.5\,s \\
+  \bottomrule
+\end{tabularx}
+
+The study reads one processed table; the time is interpreter and import startup.
+
+\subsection*{Reproducibility assessment}
+
+Deterministic. Spearman coefficients computed from ranks of distinct values are exact
+rational numbers, so the four reported decimals do not depend on the platform.
+
+\end{document}

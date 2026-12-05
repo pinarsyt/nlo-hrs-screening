@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.tmp
+results/**/*.tmp
+# Written by each case study on every run and compared against the committed reference.
+case_studies/*/observed_output.txt
+# LaTeX intermediates of a case-study report compiled by hand; the build script keeps
+# its own in a temporary directory and only the PDF lands beside the source.
+case_studies/*/*.aux
+case_studies/*/*.log
+case_studies/*/*.out
+case_studies/*/*.toc
+case_studies/*/*.fls
+case_studies/*/*.fdb_latexmk
+case_studies/*/*.synctex.gz
+# Written by scripts/04_geometry_from_xyz.py; the pipeline writes the committed
+# geometric descriptors to data/processed/.
+results/tables/geometric_descriptors_from_xyz.csv
+# Written by every run. Its run block carries the UTC timestamps and the commit SHA of
+# the checkout, neither of which a committed copy could state truthfully; the
+# deterministic half is committed in data/raw/dataset_fingerprint.json and in the tables
+# each claim cites.
+results/evidence_pack.json
+*.egg-info/

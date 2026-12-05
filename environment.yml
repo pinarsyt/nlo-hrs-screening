@@ -1,0 +1,17 @@
+# Conda route. The pip route is requirements.txt; the exact environment of the
+# deposited results is requirements.lock.txt. All three carry the same direct
+# dependencies and are updated together.
+name: nlo-screening
+channels:
+  - conda-forge
+dependencies:
+  # The deposited results were produced on CPython 3.13.12; the package itself
+  # supports 3.10 and newer.
+  - python=3.13
+  - numpy>=1.26
+  - pandas>=2.1
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - scikit-learn>=1.4
+  # Test dependency; matches the dev extra in pyproject.toml.
+  - pytest>=8.0

@@ -1,0 +1,17 @@
+Machine
+  CPU            Intel64 Family 6 Model 154 Stepping 3, 16 logical cores
+  RAM            7.7 GB
+  GPU            none; the study is CPU only
+  OS             Windows 11, build 26300
+  Python         3.13.12, 64-bit
+  Environment    requirements.lock.txt
+
+Wall-clock time
+  first run      3.6 s
+  repeated run   3.8 s
+  the step reads 210.8 MB from disk, so a cold file cache dominates the variation
+
+Reproducibility assessment
+  Deterministic. The study reads the committed archive and performs no arithmetic that
+  depends on library version or floating-point summation order, so the report is
+  byte-identical on any platform that can read the repository.

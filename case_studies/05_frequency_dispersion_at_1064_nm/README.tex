@@ -1,0 +1,164 @@
+% SPDX-License-Identifier: GPL-3.0-only
+%
+% Typeset form of this study's README.md, objective.md, expected_output.txt,
+% interpretation.md and runtime.txt. Build it with:
+%
+%     python scripts/build_case_study_pdfs.py
+%
+\documentclass[11pt,a4paper]{article}
+\input{../preamble}
+
+\hypersetup{pdftitle={Case study 05: dispersion of both measures at the 1064 nm
+fundamental}}
+
+\begin{document}
+
+\studyheader{05}{Dispersion of both measures\\ at the 1064\,nm fundamental}{claim C8}
+
+The study compares the static and the frequency-dependent response of the same thirty
+molecules at the same level of theory, reporting the enhancement factor of the vector
+contraction and of the hyper-Rayleigh amplitude, how many molecules each factor raises,
+which molecules it lowers, and how far the static order survives the change of
+frequency.
+
+It validates claim C8 (the dispersion factors compare a dynamic and a static response
+computed with the same functional and basis set, the amplitude rises at the fundamental
+for all but one molecule, and the two factors do not rank the library the same way).
+
+\section{Objective}
+
+\subsection*{Claim under test}
+
+The 1064\,nm response is computed at the frequency the analysis says it is, at the same
+level as the static reference, and resonance enhancement raises the hyper-Rayleigh
+amplitude for all but one of the thirty molecules.
+
+\subsection*{Falsification condition}
+
+\texttt{run.py} asserts each of the following, and the claim is false if any fails:
+
+\begin{itemize}
+  \item any output reports a fundamental outside 1064\,nm plus or minus 0.2\,nm, which
+        would mean a dispersion factor divides responses computed at different
+        frequencies;
+  \item the number of molecules whose amplitude rises is not 29 of 30;
+  \item the molecule whose amplitude falls is not M4;
+  \item the vector factor rises for every molecule, which would contradict the measured
+        exception;
+  \item the static and the 1064\,nm amplitude rank the library identically, or the two
+        enhancement factors do, either of which would make the frequency-dependent
+        calculation redundant.
+\end{itemize}
+
+\subsection*{Expectation}
+
+Both measures are enhanced at the fundamental for nearly every molecule, the amplitude
+has one exception, and the enhancement is not uniform.
+
+\subsection*{Finding}
+
+Every output reports the fundamental as 1064.0\,nm and echoes the perturbation frequency
+as 0.042823\,a.u. against the 0.0428226997\,a.u. the inputs read in. The vector factor
+has a median of 2.868 and runs from 0.934 to 4.588; the amplitude factor has a median
+of 2.661 and runs from 0.966 to 3.549. Each measure rises for 29 of the 30 molecules,
+but the exception is not the same molecule: the amplitude falls for M4 and the vector
+falls for M20. The static order survives the change of frequency with rank agreements
+of 0.9422 for the vector and 0.9893 for the amplitude, while the two enhancement
+factors agree with each other at only 0.5702.
+
+\section{Inputs and command}
+
+The study reads two processed tables, \texttt{data/processed/\allowbreak
+master\_molecular\_descriptors.csv} and \texttt{data/processed/\allowbreak
+dynamic\_SHG\_1064nm\_M1-M30.csv}, which carry the static and the frequency-dependent
+response of all 30 molecules at the reference level of theory.
+
+\begin{invocation}
+python case_studies/05_frequency_dispersion_at_1064_nm/run.py
+\end{invocation}
+
+\section{Measured findings}
+
+The run writes \texttt{observed\_output.txt} beside \texttt{run.py} and compares it with
+the committed \texttt{expected\_output.txt} byte for byte. That reference report is:
+
+\begin{report}
+Study 05: dispersion of both measures at the 1064 nm fundamental
+
+reference level of theory              CAM-B3LYP/6-31+G(d,p)
+perturbation frequency requested (au)  0.0428226997
+perturbation frequency echoed (au)     0.042823 to 0.042823
+fundamental echoed (nm)                1064.0 to 1064.0
+
+enhancement factor at the fundamental
+  vector contraction, Fvec             median 2.868   min 0.934   max 4.588
+  HRS amplitude, FHRS                  median 2.661   min 0.966   max 3.549
+
+molecules with a rising vector         29/30
+molecules with a rising amplitude      29/30
+molecules whose amplitude falls        M4
+molecules whose vector falls           M20
+
+the molecules whose two factors disagree most
+  M29  Fvec = 1.016, FHRS = 3.050
+  M20  Fvec = 0.934, FHRS = 2.524
+  M11  Fvec = 4.120, FHRS = 2.536
+
+static to 1064 nm rank agreement (Spearman)
+  vector contraction                   rho = 0.9422, p = 8.05e-15
+  HRS amplitude                        rho = 0.9893, p = 5.75e-25
+  the two enhancement factors          rho = 0.5702, p = 1.00e-03
+\end{report}
+
+\section{Interpretation}
+
+The expectation that the amplitude rises for all but one molecule holds, and the
+measurement adds something the claim did not state: the vector contraction also has
+exactly one exception, and it is a different molecule. M4 loses 3.4 per cent of its
+amplitude at the fundamental while its vector rises; M20 loses 6.6 per cent of its
+vector while its amplitude rises by a factor of 2.5. A statement that ``the response is
+enhanced at 1064\,nm except for one molecule'' is therefore true of each measure
+separately and misleading if read as a statement about the pair.
+
+The disagreement between the two factors is the substantive result. Their rank
+agreement, 0.5702, is far below the agreement of either measure with its own static
+counterpart, 0.9422 and 0.9893. Dispersion acts on the two reductions of the tensor
+differently: M29 is the extreme case, with a vector factor \fvec\ of 1.016, no
+enhancement at all, and an amplitude factor \fhrs\ of 3.050. The vector contraction
+samples only the part of the tensor that survives the single-index traces, and the
+dispersion of that part can be flat while the full tensor norm grows.
+
+For the ranked analysis the practical consequence is narrow and worth stating plainly:
+the static ranking is a usable proxy for the 1064\,nm ranking within each measure, but
+the enhancement factor itself is not predictable from the static values, so a candidate
+selected for its dispersion has to be computed at the frequency of interest rather than
+extrapolated.
+
+\section{Runtime and environment}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \multicolumn{2}{@{}l}{\textbf{Machine}} \\
+  \midrule
+  CPU         & Intel64 Family 6 Model 154 Stepping 3, 16 logical cores \\
+  RAM         & 7.7\,GB \\
+  GPU         & none; the study is CPU only \\
+  OS          & Windows 11, build 26300 \\
+  Python      & 3.13.12, 64-bit \\
+  Environment & \texttt{requirements.lock.txt} \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textbf{Wall-clock time}} \\
+  \midrule
+  first run    & 2.6\,s \\
+  repeated run & 3.8\,s \\
+  \bottomrule
+\end{tabularx}
+
+The study reads two processed tables; the time is interpreter and import startup.
+
+\subsection*{Reproducibility assessment}
+
+Deterministic. The factors come from the deposited tables and the rank statistics are
+computed on ranks.
+
+\end{document}

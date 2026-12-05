@@ -1,0 +1,18 @@
+Machine
+  CPU            Intel64 Family 6 Model 154 Stepping 3, 16 logical cores
+  RAM            7.7 GB
+  GPU            none; the study is CPU only
+  OS             Windows 11, build 26300
+  Python         3.13.12, 64-bit
+  Environment    requirements.lock.txt
+
+Wall-clock time
+  first run      0.8 s
+  repeated run   1.0 s
+  the study reads 150 of the 240 outputs, 123 MB
+
+Reproducibility assessment
+  The two averaging routes agree to 1.6e-15 relative, which is round-off rather than
+  method error, so the printed values at the precision of the report are stable across
+  BLAS implementations. The report rounds to three or four significant digits for this
+  reason; a byte-exact comparison at full precision would not be portable.

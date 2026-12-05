@@ -1,0 +1,18 @@
+Machine
+  CPU            Intel64 Family 6 Model 154 Stepping 3, 16 logical cores
+  RAM            7.7 GB
+  GPU            none; the study is CPU only
+  OS             Windows 11, build 26300
+  Python         3.13.12, 64-bit
+  Environment    requirements.lock.txt
+
+Wall-clock time
+  first run      2.9 s
+  repeated run   10.9 s
+  the study reads the whole archive twice over, 240 outputs for the input comparison
+  and 90 more for the geometry comparison, so a cold file cache dominates the variation
+
+Reproducibility assessment
+  Deterministic. The comparison is between committed files, and the geometry
+  descriptors are orientation independent, so the reported differences do not depend on
+  the frame the coordinates were printed in.
