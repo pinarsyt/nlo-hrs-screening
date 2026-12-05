@@ -124,9 +124,10 @@ The vector contraction and the HRS amplitude reduce the same tensor in different
 
 ## Citation
 
-Seyitdanlıoğlu, P. NLO multidescriptor screening workflow, version 1.0.0.
+Seyitdanlıoğlu, P. NLO multidescriptor screening workflow, version 1.0.0. Zenodo, 2026. <https://doi.org/10.5281/zenodo.24861303>
 
-Once the archive is deposited, cite the version DOI Zenodo mints for the release.
+- Version 1.0.0, the archive that produced the results in this repository: [10.5281/zenodo.24861303](https://doi.org/10.5281/zenodo.24861303)
+- All versions, resolving to the latest release: [10.5281/zenodo.24861302](https://doi.org/10.5281/zenodo.24861302)
 
 ## Licenses
 
